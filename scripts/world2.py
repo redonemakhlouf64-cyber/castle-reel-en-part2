@@ -621,7 +621,7 @@ def build_weather():
 # ---------------------------------------------------------------------------
 def build_launcher():
     """Defender trebuchet in the west outer ward."""
-    e = empty("def_launcher", (-18.5, -20.5, 0), "Siege")
+    e = empty("def_launcher", (-18.5, -18.0, 0), "Siege")
     box("def_base", (0, 0, .65), (5.8, 3.6, 1.3), "wet_wood", "Siege", parent=e, local=True)
     for sx in (-2.5, 2.5):
         for sy in (-1.3, 1.3):
@@ -725,10 +725,11 @@ def build_projectiles():
     out.keyframe_insert("scale", frame=F(69.97))
     out.scale = (1.1, 1.1, 1); out.keyframe_insert("scale", frame=F(70.02))
     out.keyframe_insert("scale", frame=F(71.95))
-    out.location = (-18.5, -26.0, 10.5); out.keyframe_insert("location", frame=F(70.0))
-    out.location = (-4.0, -46.0, 28.0); out.keyframe_insert("location", frame=F(70.7))
-    out.location = (10.0, -63.0, 25.0); out.keyframe_insert("location", frame=F(71.4))
-    out.location = (18.0, -74.0, 8.0); out.keyframe_insert("location", frame=F(72.0))
+    out.location = (-18.5, -23.5, 7.8); out.keyframe_insert("location", frame=F(70.0))
+    out.location = (-17.0, -33.0, 19.0); out.keyframe_insert("location", frame=F(70.4))
+    out.location = (-11.0, -47.0, 28.0); out.keyframe_insert("location", frame=F(70.9))
+    out.location = (0.0, -60.0, 28.0); out.keyframe_insert("location", frame=F(71.4))
+    out.location = (18.0, -74.0, 7.8); out.keyframe_insert("location", frame=F(72.0))
     out.rotation_euler = (0, 0, 0); out.keyframe_insert("rotation_euler", frame=F(70.0))
     out.rotation_euler = (D(600), D(200), D(90)); out.keyframe_insert("rotation_euler", frame=F(72.0))
     out.scale = (.001, .001, .001); out.keyframe_insert("scale", frame=F(72.04))
@@ -873,9 +874,9 @@ def build_fire_practicals():
 # ---------------------------------------------------------------------------
 def build_courtyard():
     out = {}
-    # warm tents in the outer east ward (organized 2 rows) and one in inner yard NW
+    # warm tents: 2x2 rows in the east ward, a pair in the north ward and one in the inner yard
     tents = [((18.0, -8.0), 0), ((21.4, -8.0), 0), ((18.0, -3.8), 0), ((21.4, -3.8), 0),
-             ((17.5, 10.0), 90), ((21.5, 10.0), 90), ((-8.8, -5.0), 0)]
+             ((-3.0, 19.0), 0), ((3.5, 19.0), 0), ((-8.0, 0.2), 0)]
     for i, ((x, y), rot) in enumerate(tents):
         e = empty(f"tent_{i}", (x, y, 0), "Courtyard")
         e.rotation_euler = (0, 0, D(rot))
@@ -900,8 +901,8 @@ def build_courtyard():
     box("stable_roof2", (17.5, 16.0, 3.98), (11.8, 5.5, .18), "wet_wood_lt", "Courtyard")
     for k in range(7):
         box(f"stable_slat_{k}", (15.3 + k * .75, 18.0, 1.6), (.12, .12, 2.8), "wet_wood_lt", "Courtyard")
-    box("stable_trough", (17.5, 14.3, .55), (5.4, .65, .55), "wet_wood", "Courtyard")
-    box("stable_hay", (20.2, 17.2, .48), (2.1, 1.5, .9), "wheat", "Courtyard")
+    box("stable_trough", (17.3, 13.8, .55), (5.4, .65, .55), "wet_wood", "Courtyard")
+    box("stable_hay", (13.0, 16.8, .48), (2.1, 1.5, .9), "wheat", "Courtyard")
     # cow pen and chicken coop further south-east
     for i in range(8):
         x = 12.6 + i * 1.15
@@ -914,7 +915,7 @@ def build_courtyard():
     box("coop", (13.1, 7.0, .85), (2.1, 1.8, 1.7), "wet_wood", "Courtyard")
     box("coop_roof", (13.1, 7.0, 1.9), (2.6, 2.3, .32), "wet_wood_lt", "Courtyard")
     box("coop_door", (13.1, 6.08, .65), (.62, .10, .78), "wood_dk", "Courtyard")
-    box("trough_cow", (16.0, 5.2, .38), (2.2, .55, .38), "wet_wood", "Courtyard")
+    box("trough_cow", (15.4, 4.9, .38), (2.2, .55, .38), "wet_wood", "Courtyard")
     # food/provisions canopy and tables in the inner courtyard (near west side)
     for sx in (-7.2, -2.8):
         for sy in (-7.0, -3.4):
@@ -933,10 +934,10 @@ def build_courtyard():
         cylinder(f"basket_{i}", (x, y, 1.03), radius=.28, depth=.26, verts=10, material="sack", coll="Courtyard")
         ico(f"bread_{i}", (x, y, 1.19), radius=.18, subdiv=1, material="bread", coll="Courtyard", scale=(1.3, .8, .55))
     for i in range(8):
-        x = -6.7 + rnd.uniform(0, 1.2); y = -6.6 + rnd.uniform(-.2, .7)
-        ico(f"grain_sack_{i}", (x + 2.5, y - 2.0, .48), radius=.48, subdiv=2, material="sack",
+        x = -9.9 + (i % 4) * .62; y = -9.5 + (i // 4) * .55
+        ico(f"grain_sack_{i}", (x, y, .48), radius=.48, subdiv=2, material="sack",
             coll="Courtyard", scale=(.78, .68, 1.15))
-        box(f"grain_tie_{i}", (x + 2.5, y - 2.0, .88), (.18, .18, .16), "wet_wood", "Courtyard")
+        box(f"grain_tie_{i}", (x, y, .88), (.18, .18, .16), "wet_wood", "Courtyard")
     for i, (x, y) in enumerate([(-2.3, -7.4), (-2.9, -7.8), (-1.8, -8.1), (8.7, -2.8), (8.2, -4.5), (4.6, 1.0), (-9.2, -8.8)]):
         cylinder(f"barrel_{i}", (x, y, .62), radius=.42, depth=1.22, verts=12, material="wet_wood", coll="Courtyard")
         for z in (.28, .62, .96):

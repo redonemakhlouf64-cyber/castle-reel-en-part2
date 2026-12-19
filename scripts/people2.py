@@ -354,46 +354,55 @@ def _wall_slots():
 def _formation_slots(n, seed=0):
     rnd = random.Random(seed)
     out = []
-    # 6 columns x 5 rows in the outer ward centre, clear of bridge road and launcher
-    for r in range(5):
+    # 6 columns x 6 rows in the outer ward centre, clear of bridge road and launcher
+    for r in range(6):
         for c in range(6):
             out.append(((c * 1.0 - 2.5 + .8, -21.4 + r * .95, 0.0), 0.0))
+    if len(out) < n:
+        raise RuntimeError(f"only {len(out)} formation slots for {n} soldiers")
     return out[:n]
 
 
 def _life_slots(n):
     rnd = random.Random(88)
     out = []
-    # resting/standing groups beside the tents and stable (not inside tent boxes)
+    # resting/standing groups beside the east tents and south of the stable
+    # (clear of the s18 camera lane at x=13.6-14.6 and of the inner wall x=10.75-12.25)
     for x, y, rot in [(15.9, -11.3, 2.8), (17.2, -11.5, 3.1), (18.6, -11.3, 2.6), (20.0, -11.6, 3.0),
-                      (21.6, -11.4, 2.9), (23.2, -10.0, 3.5), (15.5, -1.2, 2.8), (16.8, -1.4, 3.2),
-                      (15.4, 1.8, 2.9), (23.0, 0.0, 3.3), (10.2, -16.0, 2.5), (11.8, -16.2, 2.8),
-                      (13.2, -15.0, 3.0), (9.6, -12.6, 2.6), (10.5, -9.8, 2.9), (12.0, -8.8, 2.6)]:
+                      (21.6, -11.4, 2.9), (23.2, -10.0, 3.5), (15.5, -1.2, 2.8), (16.0, -0.7, 3.2),
+                      (15.4, 1.8, 2.9), (23.0, 0.0, 3.3), (10.2, -16.0, 2.5), (11.8, -16.0, 2.8),
+                      (9.0, -14.3, 3.0), (9.2, -13.5, 2.6), (9.7, -10.0, 2.6), (9.4, -7.9, 2.6)]:
         out.append(((x, y, 0.0), rot))
-    # inner courtyard: around well (radius 2.0), food tables, granary edge
-    inner = [(5.5, -4.5, -1.3), (6.0, -7.3, -1.1), (10.2, -5.2, 1.6), (10.4, -3.5, 2.0),
+    # inner courtyard: around well (clear radius 1.55), food tables, granary edge, away from s19 camera lane
+    inner = [(5.5, -4.5, -1.3), (6.0, -7.3, -1.1), (9.9, -5.2, 1.6), (9.9, -3.5, 2.0),
              (-2.1, -5.5, 1.2), (-1.7, -7.2, 1.5), (-4.3, -2.7, 3.1), (-5.6, -2.5, 2.9),
-             (-7.8, -2.8, 2.5), (-1.6, -2.8, 1.2), (2.2, -6.0, 1.4), (3.4, -8.5, 1.0),
-             (6.8, -9.7, .9), (1.2, -1.8, 1.8), (-8.5, -9.2, 1.4), (8.7, -8.8, 1.2)]
+             (-8.8, -3.9, 2.5), (-1.6, -2.8, 1.2), (2.2, -6.0, 1.4), (1.4, -7.4, 1.0),
+             (7.1, -10.0, .9), (1.2, -1.8, 1.8), (2.8, -8.8, 1.2), (8.7, -8.8, 1.2)]
     for x, y, rot in inner:
         out.append(((x, y, 0.0), rot))
-    # outer ward campfire groups, laundry, gate watch and launcher rest crews
-    outer = []
-    for g, (cx, cy) in enumerate([(13.0, 4.5), (-9.5, -18.5), (10.5, -26.0), (-8.0, -2.0), (21.0, 9.0)]):
+    # five small camp groups on clear ground in the outer wards
+    for g, (cx, cy) in enumerate([(6.0, -18.0), (-9.5, -18.5), (-7.0, -21.8), (-18.0, -4.0), (22.0, 2.0)]):
         for k in range(5):
             a = k / 5 * math.tau + g * .5
-            outer.append(((cx + 1.15 * math.cos(a), cy + 1.15 * math.sin(a), 0.0),
+            out.append(((cx + 1.15 * math.cos(a), cy + 1.15 * math.sin(a), 0.0),
                           math.atan2(-math.cos(a), math.sin(a))))
-    out.extend(outer)
-    # fill with grounded onlookers in outer ward / under wall shelter
-    while len(out) < n:
-        j = len(out)
-        x = rnd.uniform(-22, 22); y = rnd.uniform(-23, 12)
-        bad = (abs(x) < 4 and y < -15) or (15 < x < 24 and -11.5 < y < 0) or \
-              (12 < x < 22 and 3.5 < y < 9) or (x < -15 and -24 < y < -16)
-        if bad:
-            continue
-        out.append(((x, y, 0.0), rnd.uniform(-math.pi, math.pi)))
+    # deterministic fallback lanes in the west, north and south outer wards
+    # (clear of walls, towers, launcher, stable, tents, animals, camp groups and camera lanes)
+    for x in (-23.6, -22.2, -20.8):
+        for y in (-12.0, -9.0, -6.0, -3.0, 0.0, 3.0, 6.0, 9.0, 12.0):
+            out.append(((x, y, 0.0), math.pi / 2 if x < -22.5 else -math.pi / 2))
+    north_x = [-11.0, -9.4, -7.8, -6.2, 7.0, 8.6, 10.2]
+    for y in (13.0, 14.3, 15.5, 16.7, 21.8, 22.8, 23.6):
+        for x in north_x:
+            out.append(((x, y, 0.0), 0.0 if y < 18 else math.pi))
+    for y in (13.0, 14.3, 15.5, 21.8, 22.8, 23.6):
+        out.append(((4.9, y, 0.0), 0.0 if y < 18 else math.pi))
+    for x in (-10.5, -9.0, -5.0, -3.5):
+        out.append(((x, -23.8, 0.0), 0.0))
+    for x in (12.0, 13.6, 15.2, 16.8, 18.4, 20.0, 21.6):
+        out.append(((x, -23.8, 0.0), 0.0))
+    if len(out) < n:
+        raise RuntimeError(f"only {len(out)} life slots for {n} soldiers")
     return out[:n]
 
 
@@ -409,7 +418,7 @@ def build_cast():
     defense_outer = []
     for r in range(4):
         for c in range(8):
-            defense_outer.append(((-25.0 + c * 1.0, -22.2 + r * .95, 0.0), 0.0))
+            defense_outer.append(((-23.4 + c * .92, -17.9 + r * .92, 0.0), 0.0))
     # ---- 150 soldiers -------------------------------------------------------
     for i in range(N_SOLDIERS):
         row = i // 10
@@ -480,7 +489,7 @@ def build_cast():
             locy = _eval_channel(p["root"], "location", 1, F(t))
             locz = _eval_channel(p["root"], "location", 2, F(t))
             rotz = _eval_channel(p["root"], "rotation_euler", 2, F(t))
-            _key(p, F(t), loc=(locx, locy, min(locz, 0.0) if locz < 1 else locz), rot=rotz,
+            _key(p, F(t), loc=(locx, locy, locz), rot=rotz,
                  arm_l=pose[0], arm_r=pose[1], leg_l=pose[2], leg_r=pose[3], head=pose[4],
                  turn=pose[5], lean=pose[6])
         # ---- C: courtyard life (73.0–82.0) ---------------------------------
@@ -536,7 +545,7 @@ def build_cast():
 
     # s02 survivors inspecting rubble and breach
     for k, (x, y, rot, tx, ty) in enumerate([(-8.6, -14.8, 2.55, -4.5, -12.1), (-1.8, -13.7, -2.9, -4.2, -12.0),
-                                             (1.9, -14.4, -2.6, -2.4, -12.2), (-11.2, -13.5, 2.2, -6.0, -12.0)]):
+                                             (1.9, -14.4, -2.6, -2.4, -12.2), (-9.0, -13.4, 2.2, -6.0, -12.0)]):
         p = add_worker(f"survivor_{k}", x, y, 0, rot, 400 + k, 4.3, 9.1, "point", role="villager")
         hold(p, 4.4, 9.0, (x, y, 0), rot, arm_l=10, arm_r=52 if k < 3 else 12, head=5,
              turn=8 if k % 2 else -8, scan=11, phase=k)
@@ -547,14 +556,14 @@ def build_cast():
                  (12.3 + k * .4, -7.2 - k * .35, -14.4, 0.0), (13.3, -7.0 - k * .35, -14.4, 0.0)]
         march_to(p, 9.0, route, speed=1.15, phase=k * .3, armed=False)
     # s03-04 hoist crew and masons (ground + scaffold)
-    p = add_worker("hoist_puller_0", -9.9, -14.75, 0, 2.65, 420, 9.2, 17.5, "pull")
-    work(p, 9.3, 12.0, (-9.9, -14.75, 0), 2.65, "pull", phase=0)
-    hold(p, 12.2, 17.4, (-9.9, -14.75, 0), 2.65, arm_l=20, arm_r=20, scan=6, phase=1)
-    p = add_worker("hoist_puller_1", -8.4, -15.2, 0, 2.3, 421, 9.2, 17.5, "pull")
-    work(p, 9.3, 12.0, (-8.4, -15.2, 0), 2.3, "pull", phase=1.2)
-    hold(p, 12.2, 17.4, (-8.4, -15.2, 0), 2.3, arm_l=18, arm_r=30, scan=8, phase=2)
+    p = add_worker("hoist_puller_0", -9.5, -15.0, 0, 2.65, 420, 9.2, 17.5, "pull")
+    work(p, 9.3, 12.0, (-9.5, -15.0, 0), 2.65, "pull", phase=0)
+    hold(p, 12.2, 17.4, (-9.5, -15.0, 0), 2.65, arm_l=20, arm_r=20, scan=6, phase=1)
+    p = add_worker("hoist_puller_1", -8.0, -15.5, 0, 2.3, 421, 9.2, 17.5, "pull")
+    work(p, 9.3, 12.0, (-8.0, -15.5, 0), 2.3, "pull", phase=1.2)
+    hold(p, 12.2, 17.4, (-8.0, -15.5, 0), 2.3, arm_l=18, arm_r=30, scan=8, phase=2)
     for k, (x, y, z) in enumerate([(-5.6, -11.3, 10.3), (-4.1, -11.3, 10.3), (-2.6, -11.3, 10.3),
-                                    (-6.25, -13.0, 0), (-1.7, -13.0, 0), (-5.0, -13.2, 4.55)]):
+                                    (-5.8, -13.0, 0), (-1.7, -13.0, 0), (-5.0, -13.2, 4.55)]):
         if z == 10.3:
             x += (k - 1) * .05
         p = add_worker(f"mason_{k}", x, y, z, 0, 425 + k, 13.3, 18.1, "hammer")
@@ -562,13 +571,13 @@ def build_cast():
     # s05 tower workers on scaffold decks
     for k, (x, y, z, r) in enumerate([(-13.2, 9.65, 12.66, 0), (-11.3, 9.65, 12.66, 0),
                                        (-13.8, 10.1, 7.08, 0.3), (-10.2, 10.1, 7.08, -0.2),
-                                       (-14.7, -14.2, 0, 0.75), (-2.0, -14.4, 0, -0.6)]):
+                                       (-15.0, -14.6, 0, 0.75), (-2.0, -14.4, 0, -0.6)]):
         p = add_worker(f"tower_worker_{k}", x, y, z, r, 435 + k, 17.8, 22.6, "hammer")
         work(p, 18.0, 22.4, (x, y, z), r, "hammer", phase=k * .8)
     # s06 gate reinforcement crew + lookouts
     for k, (x, y, rot) in enumerate([(-2.2, -14.0, math.pi), (-.6, -14.05, math.pi),
                                       (.9, -14.0, math.pi), (2.3, -14.05, math.pi),
-                                      (-4.8, -14.8, -2.3), (4.8, -14.8, 2.3)]):
+                                      (-4.1, -15.0, -2.3), (4.1, -15.0, 2.3)]):
         p = add_worker(f"gate_worker_{k}", x, y, 0, rot, 445 + k, 22.5, 27.1, "hammer")
         work(p, 22.7, 26.9, (x, y, 0), rot, "hammer", phase=k * .65)
     # s14 builders setting barricades / carrying supplies
@@ -577,8 +586,8 @@ def build_cast():
                                       (-3.4, -18.2, math.pi), (5.2, -19.0, math.pi)]):
         p = add_worker(f"barricade_worker_{k}", x, y, 0, rot, 455 + k, 57.3, 61.6, "hammer")
         work(p, 57.6, 61.5, (x, y, 0), rot, "hammer", phase=k * .8)
-    # s15-17 launcher crew (visible 53.5-73.0 and later)
-    for k, (x, y, rot) in enumerate([(-21.8, -20.0, 1.35), (-20.9, -22.4, 1.15), (-16.3, -21.8, -1.6)]):
+    # s15-17 launcher crew (visible 53.5-73.0 and later; clear of the launcher base footprint)
+    for k, (x, y, rot) in enumerate([(-22.2, -18.2, 1.35), (-21.2, -23.1, 1.15), (-15.8, -23.1, -1.6)]):
         p = add_worker(f"launcher_crew_{k}", x, y, 0, rot, 465 + k, 53.4, 73.2, "pull")
         hold(p, 53.6, 62.8, (x, y, 0), rot, arm_l=20, arm_r=20, scan=10, phase=k)
         work(p, 62.9, 63.4, (x, y, 0), rot, "pull", phase=k)
@@ -589,18 +598,18 @@ def build_cast():
     life_people = [
         ("cook", -4.9, -7.9, 0.0, math.pi, "stir", 73.0, 90.1),
         ("cook_2", -3.8, -8.1, 0.0, math.pi, "stir", 73.0, 90.1),
-        ("well_pourer", 7.0, -5.0, 0.0, -math.pi / 2, "pour", 73.0, 90.1),
-        ("well_helper", 8.6, -6.9, 0.0, 1.0, "pour", 73.0, 90.1),
-        ("stable_hand", 16.2, 12.4, 0.0, 2.4, "stir", 73.0, 90.1),
-        ("stable_hand_2", 19.4, 12.8, 0.0, 0.8, "stir", 73.0, 90.1),
-        ("cow_herder", 17.8, 3.2, 0.0, 2.8, "pour", 73.0, 90.1),
+        ("well_pourer", 6.62, -5.05, 0.0, -math.pi / 2, "pour", 73.0, 90.1),
+        ("well_helper", 8.6, -7.0, 0.0, 1.0, "pour", 73.0, 90.1),
+        ("stable_hand", 16.2, 12.1, 0.0, 2.4, "stir", 73.0, 90.1),
+        ("stable_hand_2", 19.6, 12.1, 0.0, 0.8, "stir", 73.0, 90.1),
+        ("cow_herder", 17.8, 2.9, 0.0, 2.8, "pour", 73.0, 90.1),
         ("chicken_feeder", 14.8, 8.9, 0.0, 2.8, "pour", 73.0, 90.1),
         ("diners_0", -1.8, -4.0, 0.0, 1.9, "stir", 73.0, 90.1),
         ("diners_1", -2.0, -5.2, 0.0, 1.7, "stir", 73.0, 90.1),
         ("diners_2", -1.7, -6.4, 0.0, 1.3, "pour", 73.0, 90.1),
         ("gate_resident", 1.6, -11.4, 0.0, 2.8, "pour", 73.0, 90.1),
-        ("tent_cook", 13.5, 4.6, 0.0, 2.2, "stir", 73.0, 90.1),
-        ("tent_resident", 11.8, 3.8, 0.0, 2.7, "pour", 73.0, 90.1),
+        ("tent_cook", 0.2, 18.4, 0.0, 2.2, "stir", 73.0, 90.1),
+        ("tent_resident", 6.2, 1.0, 0.0, 2.7, "pour", 73.0, 90.1),
     ]
     for k, (nm, x, y, z, r, kind, t0, t1) in enumerate(life_people):
         p = add_worker(nm, x, y, z, r, 480 + k, t0, t1, kind, role="villager" if k % 2 else "worker")
@@ -608,12 +617,12 @@ def build_cast():
         if kind in ("stir", "pour"):
             work(p, 73.1, t1 - .1, (x, y, z), r, kind, phase=k * .65)
     # market / early survivor workers visible in opening, hidden before storm
-    for k, (x, y, r) in enumerate([(-10.8, -8.5, 1.7), (-8.8, -9.2, 2.0), (4.0, 1.0, 2.5), (5.0, 1.8, 2.2)]):
+    for k, (x, y, r) in enumerate([(-9.8, -8.4, 1.7), (-6.8, -9.2, 2.0), (4.0, 1.0, 2.5), (5.0, 1.8, 2.2)]):
         p = add_worker(f"early_resident_{k}", x, y, 0, r, 500 + k, 4.4, 27.0, "stir",
                        role="villager")
         hold(p, 4.5, 26.9, (x, y, 0), r, arm_l=18, arm_r=24, head=4, scan=16, phase=k)
     # survivors taking shelter at gate during the attack/final (small noncombat group)
-    for k, (x, y, r) in enumerate([(1.8, -10.8, 2.9), (-1.5, -10.9, 3.2), (6.6, 2.2, 1.2), (-7.8, 2.2, .8)]):
+    for k, (x, y, r) in enumerate([(1.3, -10.0, 2.9), (-1.0, -10.0, 3.2), (6.6, 2.2, 1.2), (-7.4, 4.6, .8)]):
         p = add_worker(f"resident_shelter_{k}", x, y, 0, r, 510 + k, 61.0, 90.1, "pour",
                        role="villager")
         hold(p, 61.2, 90.0, (x, y, 0), r, arm_l=10, arm_r=12, scan=18, phase=k)
@@ -684,9 +693,9 @@ def build_cast():
         return a
 
     # stable/tethered horses in east outer ward and stable
-    horse("horse_saddle", 15.8, 13.8, 0, 2.4, 601)
-    horse("horse_bay", 19.2, 14.2, 0, 1.0, 602)
-    horse("horse_grey", 21.6, 14.0, 0, .4, 603)
+    horse("horse_saddle", 15.0, 15.6, 0, 2.4, 601)
+    horse("horse_bay", 19.8, 16.0, 0, 1.0, 602)
+    horse("horse_grey", 21.7, 15.8, 0, .4, 603)
     horse("horse_tether_0", 22.8, -13.4, 0, 2.5, 604)
     horse("horse_tether_1", 24.2, -10.8, 0, 2.9, 605)
     # one courier horse walking along the outer ward during arrival (animal, not a soldier)
@@ -745,9 +754,9 @@ def build_cast():
         animals[name] = {"root": r, "head": head, "tail": t}
         return r
 
-    cow("cow_bess", 17.2, 6.2, 1.2, 3)
-    # a second cow in outer paddock near tents
-    cow("cow_brindle", 12.2, 5.2, 2.4, 7)
+    cow("cow_bess", 17.0, 6.6, 1.2, 3)
+    # a second cow in the east side of the pen, clear of coop and first cow
+    cow("cow_brindle", 20.0, 7.1, 2.6, 7)
 
     def chicken(name, x, y, rot, seed, color="chicken"):
         r = empty(name + "_root", (x, y, 0), "Animals")
@@ -780,10 +789,10 @@ def build_cast():
         rd3.expression = f"{rot:.3f} + 1.2*sin(frame*0.044 + {seed:.2f})"
         return r
 
-    chicks = [("hen_a", 14.0, 8.7, 0.5, 1, "chicken"), ("hen_b", 16.4, 8.9, 2.1, 2, "chicken"),
-              ("hen_c", 18.8, 8.3, 1.2, 3, "white"), ("hen_d", 20.6, 9.1, 2.8, 4, "chicken"),
-              ("hen_e", 19.4, 7.4, .2, 5, "chicken"), ("hen_f", 13.6, 3.7, 1.9, 6, "white"),
-              ("hen_g", 20.8, 3.4, 2.4, 7, "chicken")]
+    chicks = [("hen_a", 14.7, 6.2, 0.5, 1, "chicken"), ("hen_b", 18.4, 4.9, 2.1, 2, "chicken"),
+              ("hen_c", 19.4, 5.5, 1.2, 3, "white"), ("hen_d", 21.0, 5.2, 2.8, 4, "chicken"),
+              ("hen_e", 15.0, 7.4, .2, 5, "chicken"), ("hen_f", 13.9, 3.3, 1.9, 6, "white"),
+              ("hen_g", 14.8, 3.4, 2.4, 7, "chicken")]
     for nm, x, y, ro, sd, colr in chicks:
         chicken(nm, x, y, ro, sd, colr)
 
