@@ -1016,6 +1016,15 @@ def build_world():
     practicals = build_fire_practicals()
     courtyard = build_courtyard()
     lights = build_lights()
+    # The repair scaffold and hoist belong to the rebuilding act: reveal them at 9.0 s,
+    # after the rain-damaged aftermath shot (s02) has shown the bare breach.
+    for ob in bpy.data.objects:
+        if ob.name.startswith(("scaf_", "tscaf_", "hoist_")):
+            ob.hide_render = True
+            ob.keyframe_insert("hide_render", frame=1)
+            ob.keyframe_insert("hide_render", frame=F(8.93))
+            ob.hide_render = False
+            ob.keyframe_insert("hide_render", frame=F(9.0))
     return {"sky": sky, "terrain": terrain, "castle": castle, "scaffolds": scaf,
             "gate": gate, "flags": flags, "weather": weather, "launcher": launcher,
             "enemy": enemy, "projectiles": projectiles, "attack_fx": attack_fx,
