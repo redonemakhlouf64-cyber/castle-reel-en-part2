@@ -417,9 +417,10 @@ def build_cast():
     form = _formation_slots(32)
     life = _life_slots(150)
     defense_outer = []
-    for r in range(4):
-        for c in range(8):
-            defense_outer.append(((-23.4 + c * .92, -17.9 + r * .92, 0.0), 0.0))
+    for bx0 in (-11.5, 4.3):
+        for r in range(4):
+            for c in range(4):
+                defense_outer.append(((bx0 + c * 1.0, -15.4 - r * .9, 0.0), 0.0))
     # ---- 150 soldiers -------------------------------------------------------
     for i in range(N_SOLDIERS):
         row = i // 10
@@ -602,7 +603,7 @@ def build_cast():
         ("well_pourer", 6.62, -5.05, 0.0, -math.pi / 2, "pour", 73.0, 90.1),
         ("well_helper", 8.6, -7.0, 0.0, 1.0, "pour", 73.0, 90.1),
         ("stable_hand", 16.2, 12.1, 0.0, 2.4, "stir", 73.0, 90.1),
-        ("stable_hand_2", 19.6, 12.1, 0.0, 0.8, "stir", 73.0, 90.1),
+        ("stable_hand_2", 19.6, 12.1, 0.0, 3.0, "stir", 73.0, 90.1),
         ("cow_herder", 17.8, 2.9, 0.0, 2.8, "pour", 73.0, 90.1),
         ("chicken_feeder", 14.8, 8.9, 0.0, 2.8, "pour", 73.0, 90.1),
         ("diners_0", -1.8, -4.0, 0.0, 1.9, "stir", 73.0, 90.1),
@@ -694,17 +695,17 @@ def build_cast():
         return a
 
     # stable/tethered horses in east outer ward and stable
-    horse("horse_saddle", 15.0, 15.6, 0, 2.4, 601)
-    horse("horse_bay", 19.8, 16.0, 0, 1.0, 602)
-    horse("horse_grey", 21.7, 15.8, 0, .4, 603)
-    horse("horse_tether_0", 22.8, -13.4, 0, 2.5, 604)
-    horse("horse_tether_1", 24.2, -10.8, 0, 2.9, 605)
-    # one courier horse walking along the outer ward during arrival (animal, not a soldier)
-    horse("horse_walk", 0, 0, 0, 0, 606, t0=44.0, t1=55.0, moving=True)
+    horse("horse_saddle", 14.6, 15.1, .21, 2.4, 601)
+    horse("horse_bay", 17.5, 15.7, .21, 1.0, 602)
+    horse("horse_grey", 21.4, 16.2, .21, .4, 603)
+    horse("horse_tether_0", 22.8, -13.4, .05, 2.5, 604)
+    horse("horse_tether_1", 24.2, -10.8, .05, 2.9, 605)
+    # one courier horse walking up the approach road beside the arriving column, then halting outside the gate
+    horse("horse_walk", 0, 0, .05, 0, 606, t0=44.0, t1=55.0, moving=True)
     hr = animals["horse_walk"]["root"]
-    for t, x, y, rot in [(44.0, 8.0, -22.8, -1.9), (48.0, 12.8, -14.0, -1.7),
-                          (52.0, 15.0, -8.5, -1.1), (55.0, 17.5, 2.0, .2)]:
-        hr.location = (x, y, 0); hr.keyframe_insert("location", frame=F(t))
+    for t, x, y, rot in [(44.0, 9.0, -41.0, math.pi), (48.0, 8.4, -35.0, math.pi),
+                          (52.0, 8.6, -32.0, math.pi), (55.0, 9.0, -30.5, math.pi)]:
+        hr.location = (x, y, .05); hr.keyframe_insert("location", frame=F(t))
         hr.rotation_euler = (0, 0, rot); hr.keyframe_insert("rotation_euler", frame=F(t))
 
     def cow(name, x, y, rot, seed):
@@ -760,7 +761,7 @@ def build_cast():
     cow("cow_brindle", 20.0, 7.1, 2.6, 7)
 
     def chicken(name, x, y, rot, seed, color="chicken"):
-        r = empty(name + "_root", (x, y, 0), "Animals")
+        r = empty(name + "_root", (x, y, -.04), "Animals")
         r.rotation_euler = (0, 0, rot)
         box(f"{name}_body", (0, 0, .36), (.30, .42, .30), color, "Animals", parent=r, local=True)
         box(f"{name}_wing_l", (-.17, .0, .37), (.06, .30, .20), "sack", "Animals", parent=r, local=True)

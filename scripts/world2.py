@@ -890,7 +890,7 @@ def build_courtyard():
         box(f"tent_roof2_{i}", (0, 0, 2.78), (1.8, 3.9, .55), "cloth_cold", "Courtyard", parent=e, local=True)
         box(f"tent_ridge_{i}", (0, 0, 3.12), (.28, 4.2, .24), "wet_wood", "Courtyard", parent=e, local=True)
         box(f"tent_door_{i}", (0, -1.72, .95), (1.1, .08, 1.8), "wet_wood", "Courtyard", parent=e, local=True)
-        for sx in (-1.8, 1.8):
+        for sx in (-1.67, 1.67):
             cylinder(f"tent_pole_{i}_{sx}", (sx, 0, 1.45), radius=.06, depth=2.9, verts=6,
                      material="wet_wood", coll="Courtyard", parent=e, local=True)
         out.setdefault("tents", []).append(e)
@@ -898,12 +898,12 @@ def build_courtyard():
     box("stable_floor", (17.5, 16.0, .08), (12.0, 5.0, .16), "wet_wood_lt", "Courtyard")
     for sx in (-5.0, -1.8, 1.8, 5.0):
         for sy in (-2.0, 2.0):
-            cylinder(f"stable_post_{sx}_{sy}", (17.5 + sx, 16.0 + sy, 1.8), radius=.17, depth=3.6,
+            cylinder(f"stable_post_{sx}_{sy}", (17.5 + sx, 16.0 + sy, 2.2), radius=.17, depth=4.4,
                      verts=8, material="wet_wood", coll="Courtyard")
-    box("stable_roof", (17.5, 16.0, 3.7), (11.4, 5.2, .28), "wet_wood", "Courtyard")
-    box("stable_roof2", (17.5, 16.0, 3.98), (11.8, 5.5, .18), "wet_wood_lt", "Courtyard")
+    box("stable_roof", (17.5, 16.0, 4.5), (11.4, 5.2, .28), "wet_wood", "Courtyard")
+    box("stable_roof2", (17.5, 16.0, 4.78), (11.8, 5.5, .18), "wet_wood_lt", "Courtyard")
     for k in range(7):
-        box(f"stable_slat_{k}", (15.3 + k * .75, 18.0, 1.6), (.12, .12, 2.8), "wet_wood_lt", "Courtyard")
+        box(f"stable_slat_{k}", (15.3 + k * .75, 18.0, 2.1), (.12, .12, 4.0), "wet_wood_lt", "Courtyard")
     box("stable_trough", (17.3, 13.8, .55), (5.4, .65, .55), "wet_wood", "Courtyard")
     box("stable_hay", (13.0, 16.8, .48), (2.1, 1.5, .9), "wheat", "Courtyard")
     # cow pen and chicken coop further south-east
@@ -941,7 +941,7 @@ def build_courtyard():
         ico(f"grain_sack_{i}", (x, y, .48), radius=.48, subdiv=2, material="sack",
             coll="Courtyard", scale=(.78, .68, 1.15))
         box(f"grain_tie_{i}", (x, y, .88), (.18, .18, .16), "wet_wood", "Courtyard")
-    for i, (x, y) in enumerate([(-2.2, -7.35), (-3.05, -7.75), (-1.7, -8.25), (8.7, -2.8), (4.8, -2.6), (4.6, 1.0), (-6.9, -9.8)]):
+    for i, (x, y) in enumerate([(-2.2, -7.35), (-3.05, -7.75), (-1.7, -8.25), (8.7, -2.8), (4.8, -2.6), (4.4, 0.6), (-6.9, -9.8)]):
         cylinder(f"barrel_{i}", (x, y, .62), radius=.42, depth=1.22, verts=12, material="wet_wood", coll="Courtyard")
         for z in (.28, .62, .96):
             cylinder(f"barrel_hoop_{i}_{z}", (x, y, z), radius=.445, depth=.075, verts=12, material="armor", coll="Courtyard")
@@ -1011,10 +1011,10 @@ def build_world():
     flags = []
     for i, (x, y, z, col, h, r) in enumerate([
         (-4.2, -13.2, 12.1, "red_lt", 5.0, 0), (4.2, -13.2, 12.1, "red", 5.0, 0),
-        (-12, 12, 13.0, "red_lt", 5.5, 0), (12, 12, 12.0, "teal_lt", 5.5, 0),
+        (-12, 12, 10.5, "red_lt", 5.5, 0), (12, 12, 12.2, "teal_lt", 5.5, 0),
         (-26, -26, 14.0, "red", 6.0, 0), (26, -26, 14.0, "red_lt", 6.0, 0),
-        (0, 8, 18.2, "red_lt", 6.5, 0), (18, -30.2, 4.8, "gold", 4.2, 0),
-        (-18, -30.2, 4.8, "red_lt", 4.2, 0), (26, 26, 14.0, "teal_lt", 6.0, 0),
+        (0, 8, 15.2, "red_lt", 6.5, 0), (18, -30.2, 0.0, "gold", 4.2, 0),
+        (-18, -30.2, 0.0, "red_lt", 4.2, 0), (26, 26, 14.0, "teal_lt", 6.0, 0),
     ]):
         flags.append(build_flag(f"flag_{i}", x, y, z, col, h, 2.6 + (i % 3) * .2, phase=i * 1.3, facing=r))
     build_pines()
