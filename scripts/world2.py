@@ -549,20 +549,8 @@ def build_pines():
 
 
 def build_clouds():
-    rnd = random.Random(77)
-    cloud_mat = _mat("cloud_storm")
-    clouds = []
-    for i in range(16):
-        x = rnd.uniform(-120, 120); y = rnd.uniform(-70, 120); z = rnd.uniform(58, 88)
-        e = empty(f"storm_cloud_{i}", (x, y, z), "Sky")
-        for k in range(rnd.randint(3, 5)):
-            ico(f"storm_cloud_{i}_{k}", (rnd.uniform(-12, 12), rnd.uniform(-6, 6), rnd.uniform(-1.2, 1.2)),
-                radius=rnd.uniform(7, 14), subdiv=1, material=cloud_mat, coll="Sky",
-                scale=(1.45, .9, .28), parent=e, local=True)
-        e.location = (x - 20, y, z); e.keyframe_insert("location", frame=F(0))
-        e.location = (x + 20, y - 1.5, z); e.keyframe_insert("location", frame=F(90))
-        clouds.append(e)
-    return clouds
+    """The storm deck is the procedural world shader; solid cloud ico blobs read as boulders on device, so omit them."""
+    return []
 
 
 def _make_rain(name, count, seed, phase=0.0):
@@ -687,12 +675,12 @@ def build_enemy_engine():
 
 def build_projectiles():
     # incoming enemy stone: visible in s15 high arc, impacts outer south wall at 65.65
-    rock = ico("incoming_stone", (22, -92, 34), radius=1.45, subdiv=2, material="rock", coll="FX",
-               scale=(1.1, 1.0, .95))
+    rock = ico("incoming_stone", (22, -92, 34), radius=1.95, subdiv=2, material="rock", coll="FX",
+               scale=(1.15, 1.05, 1.0))
     rock.scale = (.001, .001, .001)
     rock.keyframe_insert("scale", frame=F(0))
     rock.keyframe_insert("scale", frame=F(62.95))
-    rock.scale = (1.1, 1.25, 1.05)
+    rock.scale = (1.35, 1.5, 1.3)
     rock.keyframe_insert("scale", frame=F(63.02))
     rock.keyframe_insert("scale", frame=F(65.62))
     rock.location = (22, -92, 34); rock.keyframe_insert("location", frame=F(63.02))
@@ -719,11 +707,11 @@ def build_projectiles():
         trail.append(t)
 
     # defending stone: launches at 70.0 from west ward to enemy engine
-    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.15, subdiv=2, material="rock", coll="FX")
+    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.65, subdiv=2, material="rock", coll="FX")
     out.scale = (.001, .001, .001)
     out.keyframe_insert("scale", frame=F(0))
     out.keyframe_insert("scale", frame=F(69.97))
-    out.scale = (1.1, 1.1, 1); out.keyframe_insert("scale", frame=F(70.02))
+    out.scale = (1.35, 1.35, 1.25); out.keyframe_insert("scale", frame=F(70.02))
     out.keyframe_insert("scale", frame=F(71.95))
     out.location = (-18.5, -23.5, 7.8); out.keyframe_insert("location", frame=F(70.0))
     out.location = (-17.0, -33.0, 19.0); out.keyframe_insert("location", frame=F(70.4))
@@ -966,8 +954,8 @@ def build_courtyard():
     fall.scale = (.001, .001, .001); fall.keyframe_insert("scale", frame=F(0))
     fall.keyframe_insert("scale", frame=F(79.1))
     fall.scale = (1, 1, 1); fall.keyframe_insert("scale", frame=F(79.25))
-    fall.keyframe_insert("scale", frame=F(80.6))
-    fall.scale = (.001, .001, .001); fall.keyframe_insert("scale", frame=F(80.75))
+    fall.keyframe_insert("scale", frame=F(81.1))
+    fall.scale = (.001, .001, .001); fall.keyframe_insert("scale", frame=F(81.3))
     # bowl stack / supplies crates near outer gate
     for i in range(7):
         x = 4.4 + (i % 4) * .9; y = -19.0 - (i // 4) * 1.1
@@ -994,9 +982,10 @@ def build_lights():
                     color=(1.0, .42, .15))
         fires.append(p)
     warm = V.point("courtyard_warm", (17.5, 8.0, 4.5), energy=0, radius=2.4, color=(1.0, .56, .28))
+    tents_warm = V.point("tents_warm", (18.5, -6.0, 3.4), energy=0, radius=2.6, color=(1.0, .52, .24))
     table_warm = V.point("table_warm", (-4.5, -5.2, 3.0), energy=0, radius=1.5, color=(1.0, .60, .30))
     return {"sun": sun, "moon": moon, "fill": fill, "rim": rim, "fires": fires,
-            "courtyard_warm": warm, "table_warm": table_warm}
+            "courtyard_warm": warm, "tents_warm": tents_warm, "table_warm": table_warm}
 
 
 def build_world():
