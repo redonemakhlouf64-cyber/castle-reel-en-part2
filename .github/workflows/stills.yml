@@ -1,0 +1,111 @@
+name: Part 2 - Stills and storyboard preview
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: storyboard
+        options: [storyboard, stills]
+      spec:
+        type: string
+        default: "s01:2.0,s02:2.0,s03:2.0,s04:2.5,s05:2.5,s06:2.0,s07:2.0,s08:2.0,s09:1.5,s10:2.0,s11:2.0,s12:2.0,s13:2.0,s14:2.0,s15:2.6,s16:1.5,s17:1.5,s18:2.5,s19:2.5,s20:2.0,s21:3.0"
+      preset:
+        type: choice
+        default: preview
+        options: [preview, standard]
+      frac:
+        type: string
+        default: "0.5"
+concurrency:
+  group: castle-stills-part2-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v3
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+      - name: Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core ffmpeg
+          pip install -q pillow
+          fc-cache -f >/dev/null 2>&1 || true
+      - name: Compile + tests
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 -m unittest discover -s tests -v
+      - name: Scene diagnostic
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/debug_scene.py 2>&1 | tee output/debug.log | grep -E "^\[|^        |Error|Traceback|Exception" | head -400
+          if grep -qE "Traceback|Error:|Exception" output/debug.log; then echo "scene diagnostic failed"; tail -80 output/debug.log; exit 1; fi
+
+      - name: Render storyboard
+        if: ${{ inputs.mode == 'storyboard' }}
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- --storyboard \
+            --preset "${{ inputs.preset }}" --storyboard-frac "${{ inputs.frac }}" --out output/stills
+          if ls output/stills/sb_*.png >/dev/null 2>&1; then
+            ffmpeg -y -v error -pattern_type glob -i 'output/stills/sb_*.png' \
+              -vf "scale=360:640,tile=5x5" -frames:v 1 -q:v 2 output/storyboard_sheet.jpg || true
+          fi
+      - name: Render stills
+        if: ${{ inputs.mode == 'stills' }}
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- --stills "${{ inputs.spec }}" \
+            --preset "${{ inputs.preset }}" --out output/stills
+      - name: Publish previews to repo
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          src = Path("output/stills"); out = Path("preview/latest"); out.mkdir(parents=True, exist_ok=True)
+          fs = sorted(src.glob("*.png"))
+          if not fs:
+              raise SystemExit("no stills")
+          tw, th = 360, 640
+          cols = 5; rows = (len(fs) + cols - 1) // cols
+          sheet = Image.new("RGB", (tw * cols, th * rows), (12, 12, 14)); d = ImageDraw.Draw(sheet)
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB")
+              im.save(out / (f.stem + ".jpg"), quality=88)
+              x, y = (i % cols) * tw, (i // cols) * th
+              sheet.paste(im.resize((tw, th)), (x, y))
+              d.text((x + 8, y + 8), f.stem, fill=(255, 220, 90))
+          sheet.save(out / "sheet.jpg", quality=88)
+          print("published", len(fs), "stills")
+          PY
+          git config user.name "redonemakhlouf64-cyber"
+          git config user.email "redonemakhlouf64-cyber@users.noreply.github.com"
+          git add preview/latest
+          git commit -m "Update preview stills [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ inputs.mode }}-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/stills/*.png
+            output/storyboard_sheet.jpg
+          if-no-files-found: warn
+          retention-days: 14

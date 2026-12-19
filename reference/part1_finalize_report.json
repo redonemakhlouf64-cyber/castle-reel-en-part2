@@ -1,0 +1,89 @@
+{
+  "preset": "final",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 2970,
+  "duration_s": 99.0,
+  "output": {
+    "name": "castle_reel_en_final.mp4",
+    "size_bytes": 53612857,
+    "sha256": "2bf0d3327775afa9196cf3eda97b40b982eb07eecd99dff4d36549e21b27efda"
+  },
+  "inputs": {
+    "frames_dir": "/home/runner/work/castle-reel-en/castle-reel-en/output/frames",
+    "frame_count": 2970,
+    "audio": "mix.m4a",
+    "audio_sha256": "2ef1e170ccf8e7eb025364ca15f196205d2c5bf5042809d48897f2093b68c3f9",
+    "ass": "en.ass",
+    "ass_sha256": "cd7b68079b46b9bddd8dfa43c1ba21cc07794e8d2187b1b85343916c4e1de75b"
+  },
+  "loudness_first_pass": {
+    "input_i": "-13.71",
+    "input_tp": "-0.90",
+    "input_lra": "4.20",
+    "input_thresh": "-23.74",
+    "output_i": "-13.97",
+    "output_tp": "-1.50",
+    "output_lra": "4.00",
+    "output_thresh": "-24.00",
+    "normalization_type": "dynamic",
+    "target_offset": "-0.03"
+  },
+  "loudness_target": "I=-14 LUFS, TP=-1.5 dBTP, LRA=11",
+  "crc": 17,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+    "r_frame_rate": "30/1",
+    "nb_read_frames": "2970",
+    "duration": "99.000000",
+    "bit_rate": "4127232"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "99.000000",
+    "bit_rate": "196723"
+  },
+  "format": {
+    "duration": "99.000000",
+    "size": "53612857",
+    "bit_rate": "4332352"
+  },
+  "checks": {
+    "video_codec_h264": true,
+    "pix_fmt_yuv420p": true,
+    "width_ok": true,
+    "height_ok": true,
+    "fps_30": true,
+    "frames_expected": true,
+    "video_duration_ok": true,
+    "audio_aac": true,
+    "audio_stereo": true,
+    "audio_48k": true,
+    "audio_duration_ok": true,
+    "av_sync_ok": true,
+    "decode_clean": true,
+    "no_black_segments": true
+  },
+  "all_checks_pass": true,
+  "scan": {
+    "black": [],
+    "freeze": []
+  },
+  "sheets": [
+    "contact_every2s.jpg",
+    "contact_1s_00-20s.jpg",
+    "contact_1s_20-40s.jpg",
+    "contact_1s_40-60s.jpg",
+    "caption_spotcheck.jpg"
+  ],
+  "elapsed_s": 196.0,
+  "encoded_at_utc": "2026-12-17T20:55:30Z"
+}

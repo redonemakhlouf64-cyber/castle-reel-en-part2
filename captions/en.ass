@@ -1,0 +1,36 @@
+[Script Info]
+Title: The Winter Fortress — Castle Reel Part 2
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,64,&H00FFFFFF,&H0000D0FF,&H00101010,&H80000000,1,0,0,0,100,100,2,0,1,5,2.5,2,72,72,300,1
+Style: CaptionSmall,DejaVu Sans,54,&H00FFFFFF,&H0000D0FF,&H00101010,&H80000000,1,0,0,0,100,100,1,0,1,4.5,2,2,72,72,290,1
+Style: Title,DejaVu Serif,116,&H00FFFFFF,&H003FD0FF,&H00080808,&H99000000,1,0,0,0,100,100,3,0,1,7,4,5,60,60,60,1
+Style: Kicker,DejaVu Sans,34,&H003FD0FF,&H003FD0FF,&H00080808,&H80000000,1,0,0,0,100,100,8,0,1,3,2,5,60,60,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.90,Caption,,0,0,0,,{\fad(160,200)}The {\c&H3FD0FF&}siege{\c&HFFFFFF&} was over.\NThe {\c&H3FD0FF&}castle{\c&HFFFFFF&}... was not.
+Dialogue: 0,0:00:04.70,0:00:08.70,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Rain{\c&HFFFFFF&} fell on the broken walls.\NAnd the {\c&H3FD0FF&}survivors{\c&HFFFFFF&} took a long look\Nat what was left.
+Dialogue: 0,0:00:09.30,0:00:12.90,Caption,,0,0,0,,{\fad(160,200)}Then they started again.\N{\c&H3FD0FF&}Stone by stone{\c&HFFFFFF&}.
+Dialogue: 0,0:00:14.00,0:00:17.50,Caption,,0,0,0,,{\fad(160,200)}Not the same {\c&H3FD0FF&}castle{\c&HFFFFFF&}. {\c&H3FD0FF&}Stronger{\c&HFFFFFF&}.
+Dialogue: 0,0:00:24.00,0:00:26.70,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Winter{\c&HFFFFFF&} came with a {\c&H3FD0FF&}storm{\c&HFFFFFF&}\Nno wall could ignore.
+Dialogue: 0,0:00:32.20,0:00:35.50,Caption,,0,0,0,,{\fad(160,200)}And through the {\c&H3FD0FF&}rain{\c&HFFFFFF&}... {\c&H3FD0FF&}banners{\c&HFFFFFF&}.
+Dialogue: 0,0:00:36.30,0:00:40.10,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}One hundred and fifty soldiers{\c&HFFFFFF&}.\N{\c&H3FD0FF&}Armored{\c&HFFFFFF&}. {\c&H3FD0FF&}Organized{\c&HFFFFFF&}. {\c&H3FD0FF&}Ready{\c&HFFFFFF&}.
+Dialogue: 0,0:00:45.40,0:00:49.00,Caption,,0,0,0,,{\fad(160,200)}They didn't come to raid.\NThey came to {\c&H3FD0FF&}hold the fortress{\c&HFFFFFF&}.
+Dialogue: 0,0:00:53.80,0:00:57.20,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Every wall{\c&HFFFFFF&}. {\c&H3FD0FF&}Every tower{\c&HFFFFFF&}.\N{\c&H3FD0FF&}Every gate{\c&HFFFFFF&}.
+Dialogue: 0,0:01:01.80,0:01:05.10,Caption,,0,0,0,,{\fad(160,200)}The {\c&H3FD0FF&}enemy{\c&HFFFFFF&} struck first.
+Dialogue: 0,0:01:06.00,0:01:09.00,Caption,,0,0,0,,{\fad(160,200)}The answer came back in {\c&H3FD0FF&}fire{\c&HFFFFFF&}.
+Dialogue: 0,0:01:13.30,0:01:17.00,Caption,,0,0,0,,{\fad(160,200)}Inside the walls, {\c&H3FD0FF&}life went on{\c&HFFFFFF&}.
+Dialogue: 0,0:01:22.20,0:01:25.40,Caption,,0,0,0,,{\fad(160,200)}And when the {\c&H3FD0FF&}storm returned{\c&HFFFFFF&}...
+Dialogue: 0,0:01:26.30,0:01:29.20,Caption,,0,0,0,,{\fad(160,200)}the fortress was {\c&H3FD0FF&}ready{\c&HFFFFFF&}.
+Dialogue: 1,0:00:00.45,0:00:03.55,Kicker,,0,0,0,,{\an8\pos(540,250)\fad(450,500)\fsp6}CASTLE REEL  ·  PART TWO
+Dialogue: 2,0:00:88.55,0:00:90.00,Title,,0,0,0,,{\an5\pos(540,720)\fad(420,180)\fscx114\fscy114\t(0,650,\fscx100\fscy100)}THE WINTER\NFORTRESS
+Dialogue: 2,0:00:88.85,0:00:90.00,Kicker,,0,0,0,,{\an5\pos(540,935)\fad(500,180)\fsp4}PART III  ·  THE STORM IS ONLY THE BEGINNING
+Dialogue: 2,0:00:88.72,0:00:90.00,Kicker,,0,0,0,,{\an5\pos(540,900)\fad(450,180)\p1}m 0 0 l 160 0 160 4 0 4{\p0}

@@ -1,0 +1,222 @@
+name: Render Part 2 - The Winter Fortress (sharded Cycles)
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Quality preset"
+        required: true
+        type: choice
+        default: final
+        options: [final, standard, preview, 4k]
+      shards:
+        description: "Parallel render jobs (4-32)"
+        required: true
+        type: string
+        default: "24"
+      save_blend:
+        description: "Also bake and upload the master .blend"
+        required: false
+        type: boolean
+        default: false
+      release:
+        description: "Publish the finished MP4 as a GitHub Release asset"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: castle-render-${{ github.ref }}-${{ inputs.preset }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build render plan
+        id: plan
+        run: |
+          python3 scripts/render.py --plan "${{ inputs.shards }}" --preset "${{ inputs.preset }}" \
+            --plan-out output/plan.json --matrix-out output/matrix.json
+          {
+            echo "matrix<<EOF_MATRIX"
+            cat output/matrix.json
+            echo "EOF_MATRIX"
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ github.run_number }}
+          path: output/plan.json
+          retention-days: 14
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v3
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+      - name: Pure-python plan tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Render ${{ matrix.name }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- \
+            --preset "${{ inputs.preset }}" \
+            --num-shards "${{ inputs.shards }}" --shard-index "${{ matrix.index }}" \
+            --out output/frames --resume
+      - name: Verify shard frame count
+        run: |
+          n=$(ls output/frames/f_*.png 2>/dev/null | wc -l)
+          echo "Shard rendered $n frames (expected $(( ${{ matrix.end }} - ${{ matrix.start }} )))"
+          test "$n" -eq $(( ${{ matrix.end }} - ${{ matrix.start }} ))
+      - name: Upload frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ github.run_number }}-${{ matrix.name }}
+          path: output/frames/f_*.png
+          compression-level: 0
+          retention-days: 7
+
+  finalize:
+    needs: [plan, render]
+    if: ${{ inputs.preset != '4k' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -E " ass " | head -2
+          fc-cache -f >/dev/null 2>&1 || true
+      - name: Download all frame shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-${{ github.run_number }}-shard-*
+          path: output/frames
+          merge-multiple: true
+      - name: Finalize video (encode + burn captions + audio + QC)
+        run: |
+          python3 scripts/finalize.py \
+            --preset "${{ inputs.preset }}" \
+            --frames output/frames \
+            --audio audio/mix.m4a \
+            --ass captions/en.ass \
+            --out "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" \
+            --report output/finalize_report.json \
+            --sheets output/sheets
+      - name: Publish final report + contact sheets to repo
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import shutil, json
+          from pathlib import Path
+          out = Path("delivery"); out.mkdir(exist_ok=True)
+          for p in ["output/finalize_report.json"]:
+              if Path(p).exists(): shutil.copy(p, out / Path(p).name)
+          sd = Path("output/sheets")
+          if sd.exists():
+              for f in sd.glob("*.jpg"): shutil.copy(f, out / ("qc_" + f.name))
+          PY
+          git config user.name "redonemakhlouf64-cyber"
+          git config user.email "redonemakhlouf64-cyber@users.noreply.github.com"
+          git add delivery
+          git commit -m "Update final QC report and contact sheets [skip ci]" || true
+          git pull --rebase origin main || true
+          git push || true
+      - name: Upload final video + QC
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/castle_reel_en_part2_${{ inputs.preset }}.mp4
+            output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256
+            output/finalize_report.json
+            output/sheets/*.jpg
+          retention-days: 30
+      - name: Publish GitHub Release
+        if: success() && inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v2-0-${{ inputs.preset }}"
+          title="The Winter Fortress — Castle Reel Part 2 (English Cinematic Reel)"
+          notes="Castle Reel Part 2: The Great Rebuilding and the Arrival of the 150 Soldiers. 1080×1920 vertical, 30 fps, 90 s, 21 shots, 150 manifest-verified armored soldier instances, English narration/captions, original orchestral score and procedural sound design. Built in one procedural Blender 4.5 Cycles scene."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" output/sheets/*.jpg --clobber
+          else
+            gh release create "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" output/sheets/*.jpg --title "$title" --notes "$notes"
+          fi
+
+  blend:
+    needs: plan
+    if: ${{ inputs.save_blend }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v3
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+      - name: Bake master .blend
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/export_blend.py -- \
+            --out output/castle_reel_en_part2.blend
+          ls -la output/castle_reel_en_part2.blend
+          sha256sum output/castle_reel_en_part2.blend | tee output/castle_reel_en_part2.blend.sha256
+      - name: Smoke-test saved .blend
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 output/castle_reel_en_part2.blend --python-expr "
+          import bpy
+          sc = bpy.data.scenes[0]
+          print('SOLDIER_COUNT', sc.get('soldier_count'))
+          assert sc.get('soldier_count') == 150
+          cams = [o for o in sc.objects if o.type == 'CAMERA']
+          print('BLEND_SMOKE objects', len(sc.objects), 'cameras', len(cams), 'frames', sc.frame_start, sc.frame_end)
+          assert len(cams) >= 21, len(cams)
+          assert sc.frame_end == 2700, sc.frame_end
+          print('BLEND_SMOKE_OK')
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: master-blend-${{ github.run_number }}
+          path: |
+            output/castle_reel_en_part2.blend
+            output/castle_reel_en_part2.blend.sha256
+          retention-days: 30

@@ -1,0 +1,217 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "pitch": "-3Hz",
+  "sample_rate": 48000,
+  "lines": [
+    {
+      "id": 1,
+      "text": "The siege was over. The castle... was not.",
+      "start": 0.25,
+      "end": 3.144,
+      "slot": [
+        0.25,
+        3.9
+      ],
+      "fit": 2.894,
+      "rate": "+1%",
+      "tempo": 1.0,
+      "raw_seconds": 3.336,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 2,
+      "text": "Rain fell on the broken walls. And the survivors took a long look at what was left.",
+      "start": 4.7,
+      "end": 8.059,
+      "slot": [
+        4.7,
+        8.7
+      ],
+      "fit": 3.359,
+      "rate": "+30%",
+      "tempo": 1.0,
+      "raw_seconds": 3.672,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 3,
+      "text": "Then they started again. Stone by stone.",
+      "start": 9.3,
+      "end": 11.956,
+      "slot": [
+        9.3,
+        12.9
+      ],
+      "fit": 2.656,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 3.096,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 4,
+      "text": "Not the same castle. Stronger.",
+      "start": 14.0,
+      "end": 16.242,
+      "slot": [
+        14.0,
+        17.5
+      ],
+      "fit": 2.242,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 2.736,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 5,
+      "text": "Winter came with a storm no wall could ignore.",
+      "start": 24.0,
+      "end": 26.07,
+      "slot": [
+        24.0,
+        26.7
+      ],
+      "fit": 2.07,
+      "rate": "+10%",
+      "tempo": 1.0,
+      "raw_seconds": 2.472,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 6,
+      "text": "And through the rain... banners.",
+      "start": 32.2,
+      "end": 33.924,
+      "slot": [
+        32.2,
+        35.5
+      ],
+      "fit": 1.724,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 2.184,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 7,
+      "text": "One hundred and fifty soldiers. Armored. Organized. Ready.",
+      "start": 36.3,
+      "end": 39.478,
+      "slot": [
+        36.3,
+        40.1
+      ],
+      "fit": 3.178,
+      "rate": "+38%",
+      "tempo": 1.0,
+      "raw_seconds": 3.48,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 8,
+      "text": "They didn't come to raid. They came to hold the fortress.",
+      "start": 45.4,
+      "end": 48.281,
+      "slot": [
+        45.4,
+        49.0
+      ],
+      "fit": 2.881,
+      "rate": "+8%",
+      "tempo": 1.0,
+      "raw_seconds": 3.288,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 9,
+      "text": "Every wall. Every tower. Every gate.",
+      "start": 53.8,
+      "end": 56.486,
+      "slot": [
+        53.8,
+        57.2
+      ],
+      "fit": 2.686,
+      "rate": "+4%",
+      "tempo": 1.0,
+      "raw_seconds": 3.12,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 10,
+      "text": "The enemy struck first.",
+      "start": 61.8,
+      "end": 63.15,
+      "slot": [
+        61.8,
+        65.1
+      ],
+      "fit": 1.35,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 1.872,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 11,
+      "text": "The answer came back in fire.",
+      "start": 66.0,
+      "end": 67.625,
+      "slot": [
+        66.0,
+        69.0
+      ],
+      "fit": 1.625,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 2.112,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 12,
+      "text": "Inside the walls, life went on.",
+      "start": 73.3,
+      "end": 75.252,
+      "slot": [
+        73.3,
+        77.0
+      ],
+      "fit": 1.952,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 2.4,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 13,
+      "text": "And when the storm returned...",
+      "start": 82.2,
+      "end": 83.6,
+      "slot": [
+        82.2,
+        85.4
+      ],
+      "fit": 1.4,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 2.304,
+      "voice": "en-US-AndrewNeural"
+    },
+    {
+      "id": 14,
+      "text": "the fortress was ready.",
+      "start": 86.3,
+      "end": 87.525,
+      "slot": [
+        86.3,
+        89.2
+      ],
+      "fit": 1.225,
+      "rate": "-3%",
+      "tempo": 1.0,
+      "raw_seconds": 1.872,
+      "voice": "en-US-AndrewNeural"
+    }
+  ]
+}
