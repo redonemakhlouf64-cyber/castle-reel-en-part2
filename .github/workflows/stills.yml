@@ -26,7 +26,7 @@ env:
   PYTHONUNBUFFERED: "1"
 jobs:
   stills:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
