@@ -739,7 +739,7 @@ def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=
         ob.keyframe_insert("scale", frame=F(t0 - .02))
         ob.scale = (1.0, 1.0, .75)
         ob.keyframe_insert("scale", frame=F(t0 + .20 + i * .02))
-        ob.scale = (1.5, 1.5, 1.05)
+        ob.scale = (1.15, 1.15, .88)
         ob.keyframe_insert("scale", frame=F(t0 + 1.0 + i * .015))
         ob.keyframe_insert("scale", frame=F(t0 + life - .5))
         ob.location = (x, y, z); ob.keyframe_insert("location", frame=F(t0))
@@ -755,8 +755,8 @@ def build_attack_fx():
     mat("dust", PAL["dust"], rough=1.0, alpha=.28, noise=.5)
     fx = {}
     center = (7.0, -25.4, 7.6)
-    fx["impact_dust"] = _fx_puff("impact_dust", center, 2.8, "dust", 65.65, 2.8, 16, 72, 3.5)
-    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 2.2, "smoke", 65.68, 3.2, 10, 73, 4.2)
+    fx["impact_dust"] = _fx_puff("impact_dust", center, 1.6, "dust", 65.65, 2.2, 12, 72, 3.0)
+    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 1.3, "smoke", 65.68, 2.8, 8, 73, 3.6)
     # flying wall fragments
     rnd = random.Random(707)
     debris = []
@@ -816,7 +816,7 @@ def build_fire_practicals():
     # wall torches and courtyard braziers. (x,y,z,light_radius)
     spots = [(-4.5, -13.9, 6.8), (4.5, -13.9, 6.8), (-18.8, -25.4, 11.15), (18.8, -25.4, 11.15),
              (-25.25, -12.5, 11.15), (25.25, 12.5, 11.15), (-9.3, 4.2, 2.2), (4.8, 2.0, 2.2),
-             (-13.8, -18.2, 2.2), (14.0, 10.0, 2.2), (-4.8, -23.6, 2.2), (8.0, -22.8, 2.2),
+             (-20.2, -23.0, 2.2), (14.0, 10.0, 2.2), (-4.8, -23.6, 2.2), (8.0, -22.8, 2.2),
              (-5.0, 2.0, 2.2), (6.1, -2.2, 2.2), (-2.3, -9.7, 2.2), (23.4, 11.2, 2.2)]
     for i, (x, y, z) in enumerate(spots):
         # wall/gate torch pole (first six); otherwise a grounded brazier bowl on three legs
@@ -929,7 +929,7 @@ def build_courtyard():
         ico(f"grain_sack_{i}", (x, y, .48), radius=.48, subdiv=2, material="sack",
             coll="Courtyard", scale=(.78, .68, 1.15))
         box(f"grain_tie_{i}", (x, y, .88), (.18, .18, .16), "wet_wood", "Courtyard")
-    for i, (x, y) in enumerate([(-2.2, -7.35), (-3.05, -7.75), (-1.7, -8.25), (8.7, -2.8), (4.8, -2.6), (4.4, 0.6), (-6.9, -9.8)]):
+    for i, (x, y) in enumerate([(-8.8, -5.8), (-9.6, -5.0), (-8.8, -4.2), (8.7, -2.8), (4.8, -2.6), (4.4, 0.6), (-6.9, -9.8)]):
         cylinder(f"barrel_{i}", (x, y, .62), radius=.42, depth=1.22, verts=12, material="wet_wood", coll="Courtyard")
         for z in (.28, .62, .96):
             cylinder(f"barrel_hoop_{i}_{z}", (x, y, z), radius=.445, depth=.075, verts=12, material="armor", coll="Courtyard")
@@ -975,7 +975,7 @@ def build_lights():
     # warm point lights at practicals (energies animated later)
     for i, (x, y, z) in enumerate([(-4.5, -14.1, 7.2), (4.5, -14.1, 7.2), (-18.8, -25.3, 11.6),
                                    (18.8, -25.3, 11.6), (-25.25, -12.5, 11.6), (25.25, 12.5, 11.6),
-                                   (-9.3, 4.2, 2.7), (4.8, 2.0, 2.7), (-13.8, -18.2, 2.7),
+                                   (-9.3, 4.2, 2.7), (4.8, 2.0, 2.7), (-20.2, -23.0, 2.7),
                                    (14.0, 10.0, 2.7), (-4.8, -23.6, 2.7), (8.0, -22.8, 2.7),
                                    (-5.0, 2.0, 2.7), (6.1, -2.2, 2.7), (-2.3, -9.7, 2.7), (23.4, 11.2, 2.7)]):
         p = V.point(f"fire_light_{i}", (x, y, z), energy=0, radius=.55 if i < 8 else .75,
