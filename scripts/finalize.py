@@ -9,7 +9,7 @@ Usage:
 
 Pipeline
 --------
-1. Verify every frame f_00000.png .. f_01781.png exists and is non-trivial.
+1. Verify every frame f_00000.png .. f_02699.png exists and is non-trivial.
 2. Two-pass EBU R128 loudness normalization of the audio mix (-14 LUFS, -1.5 dBTP).
 3. H.264 High / yuv420p / 30 fps CFR encode, AAC 192k 48 kHz stereo, faststart,
    English captions burned in with libass.
@@ -246,10 +246,10 @@ def main():
     if not args.no_sheets and (shutil.which("ffmpeg") is not None):
         sheets_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
-        # overview: one frame every 2 s across the full runtime -> up to 50 tiles (8x7)
+        # overview: one frame every 2 s across the full 90 s runtime -> up to 45 tiles (8x6)
         ov = sheets_dir / "contact_every2s.jpg"
         run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-vf",
-             "fps=1/2,scale=180:320:flags=lanczos,tile=8x7:padding=4:margin=4:color=0x101418",
+             "fps=1/2,scale=180:320:flags=lanczos,tile=8x6:padding=4:margin=4:color=0x101418",
              "-frames:v", "1", "-q:v", "2", str(ov)])
         sheets.append(ov.name)
         # five 20 s sections at 1 fps -> 20 tiles each (5x4), covering the whole film
@@ -269,7 +269,7 @@ def main():
         crops_dir.mkdir(parents=True, exist_ok=True)
         for i, ct in enumerate(cap_times):
             run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ct:.2f}", "-i", str(out),
-                 "-frames:v", "1", "-vf", "crop=iw:ih*0.22:0:ih*0.74", "-q:v", "2",
+                 "-frames:v", "1", "-vf", "crop=iw:ih*0.32:0:ih*0.68", "-q:v", "2",
                  str(crops_dir / f"cap_{i:02d}.jpg")])
         # combine caption crops into one compact grid (3 cols x 5 rows)
         run(["ffmpeg", "-y", "-v", "error", "-pattern_type", "glob", "-i", str(crops_dir / "cap_*.jpg"),

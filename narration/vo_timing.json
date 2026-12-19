@@ -20,29 +20,29 @@
     },
     {
       "id": 2,
-      "text": "Rain fell on the broken walls. And the survivors took a long look at what was left.",
+      "text": "Rain fell on the broken walls. The survivors looked at what was left.",
       "start": 4.7,
-      "end": 8.059,
+      "end": 8.172,
       "slot": [
         4.7,
-        8.7
+        8.95
       ],
-      "fit": 3.359,
-      "rate": "+30%",
+      "fit": 3.473,
+      "rate": "+5%",
       "tempo": 1.0,
-      "raw_seconds": 3.672,
+      "raw_seconds": 3.912,
       "voice": "en-US-AndrewNeural"
     },
     {
       "id": 3,
       "text": "Then they started again. Stone by stone.",
       "start": 9.3,
-      "end": 11.956,
+      "end": 11.952,
       "slot": [
         9.3,
         12.9
       ],
-      "fit": 2.656,
+      "fit": 2.652,
       "rate": "-3%",
       "tempo": 1.0,
       "raw_seconds": 3.096,
@@ -67,12 +67,12 @@
       "id": 5,
       "text": "Winter came with a storm no wall could ignore.",
       "start": 24.0,
-      "end": 26.07,
+      "end": 26.069,
       "slot": [
         24.0,
         26.7
       ],
-      "fit": 2.07,
+      "fit": 2.069,
       "rate": "+10%",
       "tempo": 1.0,
       "raw_seconds": 2.472,
@@ -82,12 +82,12 @@
       "id": 6,
       "text": "And through the rain... banners.",
       "start": 32.2,
-      "end": 33.924,
+      "end": 33.92,
       "slot": [
         32.2,
         35.5
       ],
-      "fit": 1.724,
+      "fit": 1.72,
       "rate": "-3%",
       "tempo": 1.0,
       "raw_seconds": 2.184,
@@ -97,15 +97,15 @@
       "id": 7,
       "text": "One hundred and fifty soldiers. Armored. Organized. Ready.",
       "start": 36.3,
-      "end": 39.478,
+      "end": 39.649,
       "slot": [
         36.3,
-        40.1
+        40.3
       ],
-      "fit": 3.178,
-      "rate": "+38%",
+      "fit": 3.349,
+      "rate": "+31%",
       "tempo": 1.0,
-      "raw_seconds": 3.48,
+      "raw_seconds": 3.672,
       "voice": "en-US-AndrewNeural"
     },
     {

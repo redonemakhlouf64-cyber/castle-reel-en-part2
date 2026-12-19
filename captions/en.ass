@@ -17,12 +17,12 @@ Style: Kicker,DejaVu Sans,34,&H003FD0FF,&H003FD0FF,&H00080808,&H80000000,1,0,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.25,0:00:03.90,Caption,,0,0,0,,{\fad(160,200)}The {\c&H3FD0FF&}siege{\c&HFFFFFF&} was over.\NThe {\c&H3FD0FF&}castle{\c&HFFFFFF&}... was not.
-Dialogue: 0,0:00:04.70,0:00:08.70,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Rain{\c&HFFFFFF&} fell on the broken walls.\NAnd the {\c&H3FD0FF&}survivors{\c&HFFFFFF&} took a long look\Nat what was left.
+Dialogue: 0,0:00:04.70,0:00:08.95,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Rain{\c&HFFFFFF&} fell on the broken walls.\NThe {\c&H3FD0FF&}survivors{\c&HFFFFFF&} looked\Nat what was left.
 Dialogue: 0,0:00:09.30,0:00:12.90,Caption,,0,0,0,,{\fad(160,200)}Then they started again.\N{\c&H3FD0FF&}Stone by stone{\c&HFFFFFF&}.
 Dialogue: 0,0:00:14.00,0:00:17.50,Caption,,0,0,0,,{\fad(160,200)}Not the same {\c&H3FD0FF&}castle{\c&HFFFFFF&}. {\c&H3FD0FF&}Stronger{\c&HFFFFFF&}.
 Dialogue: 0,0:00:24.00,0:00:26.70,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Winter{\c&HFFFFFF&} came with a {\c&H3FD0FF&}storm{\c&HFFFFFF&}\Nno wall could ignore.
 Dialogue: 0,0:00:32.20,0:00:35.50,Caption,,0,0,0,,{\fad(160,200)}And through the {\c&H3FD0FF&}rain{\c&HFFFFFF&}... {\c&H3FD0FF&}banners{\c&HFFFFFF&}.
-Dialogue: 0,0:00:36.30,0:00:40.10,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}One hundred and fifty soldiers{\c&HFFFFFF&}.\N{\c&H3FD0FF&}Armored{\c&HFFFFFF&}. {\c&H3FD0FF&}Organized{\c&HFFFFFF&}. {\c&H3FD0FF&}Ready{\c&HFFFFFF&}.
+Dialogue: 0,0:00:36.30,0:00:40.30,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}One hundred and fifty soldiers{\c&HFFFFFF&}.\N{\c&H3FD0FF&}Armored{\c&HFFFFFF&}. {\c&H3FD0FF&}Organized{\c&HFFFFFF&}. {\c&H3FD0FF&}Ready{\c&HFFFFFF&}.
 Dialogue: 0,0:00:45.40,0:00:49.00,Caption,,0,0,0,,{\fad(160,200)}They didn't come to raid.\NThey came to {\c&H3FD0FF&}hold the fortress{\c&HFFFFFF&}.
 Dialogue: 0,0:00:53.80,0:00:57.20,Caption,,0,0,0,,{\fad(160,200)}{\c&H3FD0FF&}Every wall{\c&HFFFFFF&}. {\c&H3FD0FF&}Every tower{\c&HFFFFFF&}.\N{\c&H3FD0FF&}Every gate{\c&HFFFFFF&}.
 Dialogue: 0,0:01:01.80,0:01:05.10,Caption,,0,0,0,,{\fad(160,200)}The {\c&H3FD0FF&}enemy{\c&HFFFFFF&} struck first.
