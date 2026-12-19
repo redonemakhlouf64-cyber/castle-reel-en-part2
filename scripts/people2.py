@@ -209,8 +209,9 @@ def make_human(name, x, y, z=0.0, rot=0.0, role="soldier", seed=0, scale=1.0,
 
 
 def _set(p, arm_l=0, arm_r=0, leg_l=0, leg_r=0, head=0, turn=0, lean=0):
-    p["arm_l"].rotation_euler = (D(arm_l), 0, 0)
-    p["arm_r"].rotation_euler = (D(arm_r), 0, 0)
+    # model front is local -Y: negative X rotation raises arms forward/up
+    p["arm_l"].rotation_euler = (D(-arm_l), 0, 0)
+    p["arm_r"].rotation_euler = (D(-arm_r), 0, 0)
     p["leg_l"].rotation_euler = (D(leg_l), 0, 0)
     p["leg_r"].rotation_euler = (D(leg_r), 0, 0)
     p["head"].rotation_euler = (D(head), 0, D(turn))
@@ -569,8 +570,8 @@ def build_cast():
         p = add_worker(f"mason_{k}", x, y, z, 0, 425 + k, 13.3, 18.1, "hammer")
         work(p, 13.5, 17.9, (x, y, z), 0, "hammer", phase=k * .7)
     # s05 tower workers on scaffold decks
-    for k, (x, y, z, r) in enumerate([(-13.2, 9.65, 12.66, 0), (-11.3, 9.65, 12.66, 0),
-                                       (-13.8, 10.1, 7.08, 0.3), (-10.2, 10.1, 7.08, -0.2),
+    for k, (x, y, z, r) in enumerate([(-13.6, 7.78, 12.63, math.pi), (-10.8, 7.78, 12.63, math.pi),
+                                       (-13.8, 7.78, 7.13, math.pi), (-10.2, 7.78, 7.13, math.pi),
                                        (-15.0, -14.6, 0, 0.75), (-2.0, -14.4, 0, -0.6)]):
         p = add_worker(f"tower_worker_{k}", x, y, z, r, 435 + k, 17.8, 22.6, "hammer")
         work(p, 18.0, 22.4, (x, y, z), r, "hammer", phase=k * .8)

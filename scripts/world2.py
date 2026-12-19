@@ -409,14 +409,14 @@ def build_scaffolds():
     # tower scaffold on the north-west corner (four slim posts + decks)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            cylinder(f"tscaf_{sx}_{sy}", (-12 + sx * 3.1, 12 + sy * 3.1, 6.2), radius=.14, depth=12.4,
+            cylinder(f"tscaf_{sx}_{sy}", (-12 + sx * 4.2, 12 + sy * 4.2, 6.2), radius=.14, depth=12.4,
                      verts=8, material="wet_wood", coll="Props")
-    for z in (4.0, 7.0, 10.0, 12.6):
-        box(f"tscaf_deck_{z}", (-12, 9.65, z), (6.8, 1.25, .16), "wet_wood_lt", "Props")
-        box(f"tscaf_rail_{z}", (-12, 9.02, z + .55), (6.8, .12, .12), "wet_wood", "Props")
-    for sx in (-3.1, 3.1):
-        box(f"tscaf_side_{sx}", (-12 + sx, 12, 8.3), (.13, 6.4, .13), "wet_wood", "Props")
-        box(f"tscaf_side2_{sx}", (-12 + sx, 12, 11.4), (.13, 6.4, .13), "wet_wood", "Props")
+    for z in (4.0, 7.0, 10.0, 12.5):
+        box(f"tscaf_deck_{z}", (-12, 7.8, z), (8.4, 1.3, .16), "wet_wood_lt", "Props")
+        box(f"tscaf_rail_{z}", (-12, 7.15, z + .55), (8.4, .12, .12), "wet_wood", "Props")
+    for sx in (-4.2, 4.2):
+        box(f"tscaf_side_{sx}", (-12 + sx, 12, 6.5), (.13, 8.4, .13), "wet_wood", "Props")
+        box(f"tscaf_side2_{sx}", (-12 + sx, 12, 9.5), (.13, 8.4, .13), "wet_wood", "Props")
     # hoist mast / boom / rope / travelling block over the breach
     cylinder("hoist_mast", (-9.4, -14.0, 6.2), radius=.17, depth=12.4, verts=8,
              material="wet_wood", coll="Props")
