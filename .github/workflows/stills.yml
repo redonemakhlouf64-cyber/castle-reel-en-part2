@@ -54,6 +54,7 @@ jobs:
           python3 -m unittest discover -s tests -v
       - name: Scene diagnostic
         run: |
+          mkdir -p output
           "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/debug_scene.py 2>&1 | tee output/debug.log | grep -E "^\[|^        |Error|Traceback|Exception" | head -400
           if grep -qE "Traceback|Error:|Exception" output/debug.log; then echo "scene diagnostic failed"; tail -80 output/debug.log; exit 1; fi
 
@@ -97,7 +98,7 @@ jobs:
           git config user.email "redonemakhlouf64-cyber@users.noreply.github.com"
           git add preview/latest
           git commit -m "Update preview stills [skip ci]" || true
-          git pull --rebase origin main || true
+          git pull --rebase origin master || true
           git push || true
       - name: Upload
         if: always()
@@ -107,5 +108,6 @@ jobs:
           path: |
             output/stills/*.png
             output/storyboard_sheet.jpg
+            output/debug.log
           if-no-files-found: warn
           retention-days: 14
