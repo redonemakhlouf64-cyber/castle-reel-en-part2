@@ -98,7 +98,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frames-${{ github.run_number }}-${{ matrix.name }}
-          path: output/frames/f_*.png
+          path: |
+            output/frames/f_*.png
+            delivery/soldier_manifest.json
           compression-level: 0
           retention-days: 7
 
@@ -139,7 +141,7 @@ jobs:
           import shutil, json
           from pathlib import Path
           out = Path("delivery"); out.mkdir(exist_ok=True)
-          for p in ["output/finalize_report.json"]:
+          for p in ["output/finalize_report.json", "output/frames/soldier_manifest.json"]:
               if Path(p).exists(): shutil.copy(p, out / Path(p).name)
           sd = Path("output/sheets")
           if sd.exists():
@@ -149,7 +151,7 @@ jobs:
           git config user.email "redonemakhlouf64-cyber@users.noreply.github.com"
           git add delivery
           git commit -m "Update final QC report and contact sheets [skip ci]" || true
-          git pull --rebase origin main || true
+          git pull --rebase origin master || true
           git push || true
       - name: Upload final video + QC
         if: success()
@@ -160,6 +162,7 @@ jobs:
             output/castle_reel_en_part2_${{ inputs.preset }}.mp4
             output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256
             output/finalize_report.json
+            delivery/soldier_manifest.json
             output/sheets/*.jpg
           retention-days: 30
       - name: Publish GitHub Release
@@ -171,9 +174,9 @@ jobs:
           title="The Winter Fortress — Castle Reel Part 2 (English Cinematic Reel)"
           notes="Castle Reel Part 2: The Great Rebuilding and the Arrival of the 150 Soldiers. 1080×1920 vertical, 30 fps, 90 s, 21 shots, 150 manifest-verified armored soldier instances, English narration/captions, original orchestral score and procedural sound design. Built in one procedural Blender 4.5 Cycles scene."
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" output/sheets/*.jpg --clobber
+            gh release upload "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" "delivery/soldier_manifest.json" output/sheets/*.jpg --clobber
           else
-            gh release create "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" output/sheets/*.jpg --title "$title" --notes "$notes"
+            gh release create "$tag" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4" "output/castle_reel_en_part2_${{ inputs.preset }}.mp4.sha256" "output/finalize_report.json" "delivery/soldier_manifest.json" output/sheets/*.jpg --title "$title" --notes "$notes"
           fi
 
   blend:
