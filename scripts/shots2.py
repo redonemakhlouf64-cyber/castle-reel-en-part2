@@ -292,7 +292,6 @@ def animate_environment(w):
                 m *= .25
             p.data.energy = base * m * rnd.uniform(.84, 1.16)
             p.data.keyframe_insert("energy", frame=F(t))
-    _set_linear(spots[0].data) if spots else None
     cw = lights["courtyard_warm"]
     for t, e in [(0, 0), (4.5, 90), (27.0, 70), (36.0, 40), (53.5, 180), (61.5, 240),
                  (73.0, 520), (77.5, 500), (82.0, 200), (86.0, 180), (90.0, 180)]:

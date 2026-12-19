@@ -1,0 +1,1358 @@
+{
+  "soldier_count": 150,
+  "expected": 150,
+  "soldiers": [
+    {
+      "index": 0,
+      "name": "soldier_000_root",
+      "group": 0,
+      "role": "commander",
+      "bearer": true,
+      "parts": 59
+    },
+    {
+      "index": 1,
+      "name": "soldier_001_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": true,
+      "parts": 59
+    },
+    {
+      "index": 2,
+      "name": "soldier_002_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 3,
+      "name": "soldier_003_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 4,
+      "name": "soldier_004_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 5,
+      "name": "soldier_005_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 6,
+      "name": "soldier_006_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 7,
+      "name": "soldier_007_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 8,
+      "name": "soldier_008_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 9,
+      "name": "soldier_009_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 10,
+      "name": "soldier_010_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 11,
+      "name": "soldier_011_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 12,
+      "name": "soldier_012_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 13,
+      "name": "soldier_013_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 14,
+      "name": "soldier_014_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 15,
+      "name": "soldier_015_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 16,
+      "name": "soldier_016_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 17,
+      "name": "soldier_017_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 18,
+      "name": "soldier_018_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 19,
+      "name": "soldier_019_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 20,
+      "name": "soldier_020_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 21,
+      "name": "soldier_021_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 22,
+      "name": "soldier_022_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 23,
+      "name": "soldier_023_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 24,
+      "name": "soldier_024_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 25,
+      "name": "soldier_025_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 26,
+      "name": "soldier_026_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 27,
+      "name": "soldier_027_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 28,
+      "name": "soldier_028_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 29,
+      "name": "soldier_029_root",
+      "group": 0,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 58
+    },
+    {
+      "index": 30,
+      "name": "soldier_030_root",
+      "group": 1,
+      "role": "commander",
+      "bearer": true,
+      "parts": 59
+    },
+    {
+      "index": 31,
+      "name": "soldier_031_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": true,
+      "parts": 57
+    },
+    {
+      "index": 32,
+      "name": "soldier_032_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 33,
+      "name": "soldier_033_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 34,
+      "name": "soldier_034_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 35,
+      "name": "soldier_035_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 36,
+      "name": "soldier_036_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 37,
+      "name": "soldier_037_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 38,
+      "name": "soldier_038_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 39,
+      "name": "soldier_039_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 40,
+      "name": "soldier_040_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 41,
+      "name": "soldier_041_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 42,
+      "name": "soldier_042_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 43,
+      "name": "soldier_043_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 44,
+      "name": "soldier_044_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 45,
+      "name": "soldier_045_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 46,
+      "name": "soldier_046_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 47,
+      "name": "soldier_047_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 48,
+      "name": "soldier_048_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 49,
+      "name": "soldier_049_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 50,
+      "name": "soldier_050_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 51,
+      "name": "soldier_051_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 52,
+      "name": "soldier_052_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 53,
+      "name": "soldier_053_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 57
+    },
+    {
+      "index": 54,
+      "name": "soldier_054_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 55,
+      "name": "soldier_055_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 56,
+      "name": "soldier_056_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 57
+    },
+    {
+      "index": 57,
+      "name": "soldier_057_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 58,
+      "name": "soldier_058_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 59,
+      "name": "soldier_059_root",
+      "group": 1,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 57
+    },
+    {
+      "index": 60,
+      "name": "soldier_060_root",
+      "group": 2,
+      "role": "commander",
+      "bearer": true,
+      "parts": 59
+    },
+    {
+      "index": 61,
+      "name": "soldier_061_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": true,
+      "parts": 60
+    },
+    {
+      "index": 62,
+      "name": "soldier_062_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 63,
+      "name": "soldier_063_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 64,
+      "name": "soldier_064_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 57
+    },
+    {
+      "index": 65,
+      "name": "soldier_065_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 66,
+      "name": "soldier_066_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 67,
+      "name": "soldier_067_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 68,
+      "name": "soldier_068_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 69,
+      "name": "soldier_069_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 70,
+      "name": "soldier_070_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 71,
+      "name": "soldier_071_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 72,
+      "name": "soldier_072_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 73,
+      "name": "soldier_073_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 74,
+      "name": "soldier_074_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 75,
+      "name": "soldier_075_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 76,
+      "name": "soldier_076_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 77,
+      "name": "soldier_077_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 78,
+      "name": "soldier_078_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 79,
+      "name": "soldier_079_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 80,
+      "name": "soldier_080_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 81,
+      "name": "soldier_081_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 57
+    },
+    {
+      "index": 82,
+      "name": "soldier_082_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 83,
+      "name": "soldier_083_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 84,
+      "name": "soldier_084_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 85,
+      "name": "soldier_085_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 86,
+      "name": "soldier_086_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 87,
+      "name": "soldier_087_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 88,
+      "name": "soldier_088_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 89,
+      "name": "soldier_089_root",
+      "group": 2,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 58
+    },
+    {
+      "index": 90,
+      "name": "soldier_090_root",
+      "group": 3,
+      "role": "commander",
+      "bearer": true,
+      "parts": 60
+    },
+    {
+      "index": 91,
+      "name": "soldier_091_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": true,
+      "parts": 58
+    },
+    {
+      "index": 92,
+      "name": "soldier_092_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 93,
+      "name": "soldier_093_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 94,
+      "name": "soldier_094_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 95,
+      "name": "soldier_095_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 96,
+      "name": "soldier_096_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 97,
+      "name": "soldier_097_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 98,
+      "name": "soldier_098_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 99,
+      "name": "soldier_099_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 100,
+      "name": "soldier_100_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 101,
+      "name": "soldier_101_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 102,
+      "name": "soldier_102_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 103,
+      "name": "soldier_103_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 104,
+      "name": "soldier_104_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 105,
+      "name": "soldier_105_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 106,
+      "name": "soldier_106_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 107,
+      "name": "soldier_107_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 53
+    },
+    {
+      "index": 108,
+      "name": "soldier_108_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 109,
+      "name": "soldier_109_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 110,
+      "name": "soldier_110_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 111,
+      "name": "soldier_111_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 112,
+      "name": "soldier_112_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 113,
+      "name": "soldier_113_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 114,
+      "name": "soldier_114_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 115,
+      "name": "soldier_115_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 116,
+      "name": "soldier_116_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 117,
+      "name": "soldier_117_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 118,
+      "name": "soldier_118_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 119,
+      "name": "soldier_119_root",
+      "group": 3,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 120,
+      "name": "soldier_120_root",
+      "group": 4,
+      "role": "commander",
+      "bearer": true,
+      "parts": 59
+    },
+    {
+      "index": 121,
+      "name": "soldier_121_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": true,
+      "parts": 60
+    },
+    {
+      "index": 122,
+      "name": "soldier_122_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 123,
+      "name": "soldier_123_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 124,
+      "name": "soldier_124_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 125,
+      "name": "soldier_125_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 126,
+      "name": "soldier_126_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 127,
+      "name": "soldier_127_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 128,
+      "name": "soldier_128_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 129,
+      "name": "soldier_129_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 130,
+      "name": "soldier_130_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 131,
+      "name": "soldier_131_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 132,
+      "name": "soldier_132_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 133,
+      "name": "soldier_133_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 134,
+      "name": "soldier_134_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 135,
+      "name": "soldier_135_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 136,
+      "name": "soldier_136_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 137,
+      "name": "soldier_137_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 138,
+      "name": "soldier_138_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 139,
+      "name": "soldier_139_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 140,
+      "name": "soldier_140_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 141,
+      "name": "soldier_141_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 142,
+      "name": "soldier_142_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 143,
+      "name": "soldier_143_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 144,
+      "name": "soldier_144_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 145,
+      "name": "soldier_145_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 56
+    },
+    {
+      "index": 146,
+      "name": "soldier_146_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 147,
+      "name": "soldier_147_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 54
+    },
+    {
+      "index": 148,
+      "name": "soldier_148_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 55
+    },
+    {
+      "index": 149,
+      "name": "soldier_149_root",
+      "group": 4,
+      "role": "soldier",
+      "bearer": false,
+      "parts": 58
+    }
+  ],
+  "live_soldier_roots": [
+    "soldier_000_root",
+    "soldier_001_root",
+    "soldier_002_root",
+    "soldier_003_root",
+    "soldier_004_root",
+    "soldier_005_root",
+    "soldier_006_root",
+    "soldier_007_root",
+    "soldier_008_root",
+    "soldier_009_root",
+    "soldier_010_root",
+    "soldier_011_root",
+    "soldier_012_root",
+    "soldier_013_root",
+    "soldier_014_root",
+    "soldier_015_root",
+    "soldier_016_root",
+    "soldier_017_root",
+    "soldier_018_root",
+    "soldier_019_root",
+    "soldier_020_root",
+    "soldier_021_root",
+    "soldier_022_root",
+    "soldier_023_root",
+    "soldier_024_root",
+    "soldier_025_root",
+    "soldier_026_root",
+    "soldier_027_root",
+    "soldier_028_root",
+    "soldier_029_root",
+    "soldier_030_root",
+    "soldier_031_root",
+    "soldier_032_root",
+    "soldier_033_root",
+    "soldier_034_root",
+    "soldier_035_root",
+    "soldier_036_root",
+    "soldier_037_root",
+    "soldier_038_root",
+    "soldier_039_root",
+    "soldier_040_root",
+    "soldier_041_root",
+    "soldier_042_root",
+    "soldier_043_root",
+    "soldier_044_root",
+    "soldier_045_root",
+    "soldier_046_root",
+    "soldier_047_root",
+    "soldier_048_root",
+    "soldier_049_root",
+    "soldier_050_root",
+    "soldier_051_root",
+    "soldier_052_root",
+    "soldier_053_root",
+    "soldier_054_root",
+    "soldier_055_root",
+    "soldier_056_root",
+    "soldier_057_root",
+    "soldier_058_root",
+    "soldier_059_root",
+    "soldier_060_root",
+    "soldier_061_root",
+    "soldier_062_root",
+    "soldier_063_root",
+    "soldier_064_root",
+    "soldier_065_root",
+    "soldier_066_root",
+    "soldier_067_root",
+    "soldier_068_root",
+    "soldier_069_root",
+    "soldier_070_root",
+    "soldier_071_root",
+    "soldier_072_root",
+    "soldier_073_root",
+    "soldier_074_root",
+    "soldier_075_root",
+    "soldier_076_root",
+    "soldier_077_root",
+    "soldier_078_root",
+    "soldier_079_root",
+    "soldier_080_root",
+    "soldier_081_root",
+    "soldier_082_root",
+    "soldier_083_root",
+    "soldier_084_root",
+    "soldier_085_root",
+    "soldier_086_root",
+    "soldier_087_root",
+    "soldier_088_root",
+    "soldier_089_root",
+    "soldier_090_root",
+    "soldier_091_root",
+    "soldier_092_root",
+    "soldier_093_root",
+    "soldier_094_root",
+    "soldier_095_root",
+    "soldier_096_root",
+    "soldier_097_root",
+    "soldier_098_root",
+    "soldier_099_root",
+    "soldier_100_root",
+    "soldier_101_root",
+    "soldier_102_root",
+    "soldier_103_root",
+    "soldier_104_root",
+    "soldier_105_root",
+    "soldier_106_root",
+    "soldier_107_root",
+    "soldier_108_root",
+    "soldier_109_root",
+    "soldier_110_root",
+    "soldier_111_root",
+    "soldier_112_root",
+    "soldier_113_root",
+    "soldier_114_root",
+    "soldier_115_root",
+    "soldier_116_root",
+    "soldier_117_root",
+    "soldier_118_root",
+    "soldier_119_root",
+    "soldier_120_root",
+    "soldier_121_root",
+    "soldier_122_root",
+    "soldier_123_root",
+    "soldier_124_root",
+    "soldier_125_root",
+    "soldier_126_root",
+    "soldier_127_root",
+    "soldier_128_root",
+    "soldier_129_root",
+    "soldier_130_root",
+    "soldier_131_root",
+    "soldier_132_root",
+    "soldier_133_root",
+    "soldier_134_root",
+    "soldier_135_root",
+    "soldier_136_root",
+    "soldier_137_root",
+    "soldier_138_root",
+    "soldier_139_root",
+    "soldier_140_root",
+    "soldier_141_root",
+    "soldier_142_root",
+    "soldier_143_root",
+    "soldier_144_root",
+    "soldier_145_root",
+    "soldier_146_root",
+    "soldier_147_root",
+    "soldier_148_root",
+    "soldier_149_root"
+  ]
+}

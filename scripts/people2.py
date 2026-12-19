@@ -89,7 +89,7 @@ def make_human(name, x, y, z=0.0, rot=0.0, role="soldier", seed=0, scale=1.0,
             _part(p, f"knee_{side}", (0, -.14, -.43), (.20, .08, .17), "armor_lt", parent=j)
 
     # ---- torso --------------------------------------------------------------
-    _part(p, "torso", (0, 0, 1.10), (.64, .38, .72), arm_metal if role == "soldier" else tunic)
+    p["torso"] = _part(p, "torso", (0, 0, 1.10), (.64, .38, .72), arm_metal if role == "soldier" else tunic)
     _part(p, "belt", (0, 0, .80), (.68, .41, .13), "wet_wood" if role != "soldier" else "armor")
     if role == "soldier":
         # breastplate ridge + tabard in the group colour
@@ -243,7 +243,7 @@ def _hide(p, f0, f1, visible_at_zero=False):
 
 
 def hold(p, t0, t1, loc, rot, arm_l=8, arm_r=-8, head=0, turn=0, lean=0, breathe=.008,
-         scan=9, shift=3, period=2.8, phase=0.0):
+         scan=9, shift=3, period=2.8, phase=0.0, leg_l=0, leg_r=0):
     """Keyed held stance with subtle breathing, head scan and weapon sway."""
     f0, f1 = int(round(t0 * FPS)), int(round(t1 * FPS))
     n = max(2, int((f1 - f0) / 15) + 1)
@@ -256,7 +256,7 @@ def hold(p, t0, t1, loc, rot, arm_l=8, arm_r=-8, head=0, turn=0, lean=0, breathe
         _key(p, f, loc=(loc[0], loc[1], loc[2] + breathe * w),
              rot=rot,
              arm_l=arm_l + shift * .6 * w, arm_r=arm_r - shift * .6 * w2,
-             leg_l=0, leg_r=0, head=head + 1.5 * w2, turn=turn + scan * w, lean=lean + .6 * w2)
+             leg_l=leg_l, leg_r=leg_r, head=head + 1.5 * w2, turn=turn + scan * w, lean=lean + .6 * w2)
 
 
 def work(p, t0, t1, loc, rot, kind="hammer", phase=0.0):
@@ -322,7 +322,8 @@ def march_to(p, t0, points, speed=2.2, phase=0.0, armed=True, double_time=False,
 def _waypoints(start_t, start_xy, waypoints, speed=2.2):
     out = [(start_t, start_xy[0], start_xy[1], start_xy[2] if len(start_xy) > 2 else 0.0)]
     t = start_t; x, y, z = out[0][1], out[0][2], out[0][3]
-    for (wx, wy) in waypoints:
+    for wp in waypoints:
+        wx, wy = wp[0], wp[1]
         dist = math.hypot(wx - x, wy - y)
         t += dist / speed
         out.append((t, wx, wy, z))
@@ -472,8 +473,9 @@ def build_cast():
             loc, rot = defense_outer[i - len(wall) - 32]
             hold(p, 53.5, 73.0, loc, rot, arm_l=16, arm_r=13, head=-4, turn=20 if i % 2 else -20,
                  scan=10, phase=i * .4)
-        else:  # 24 outer-ward sentries and launcher guards
-            loc = (12.0 + (i % 8) * 1.25, -17.8 - ((i // 8) % 3) * 1.2, 0.0)
+        else:  # 29 outer-ward sentries, all on unique clear positions
+            k = i - (len(wall) + 64)
+            loc = (12.2 + (k % 10) * 1.05, -18.2 - ((k // 10) % 3) * 1.45, 0.0)
             rot = math.pi
             hold(p, 53.5, 73.0, loc, rot, arm_l=14, arm_r=14, head=0, scan=12, phase=i * .3)
         # reaction during stone impact 65.5–69.5: duck + look toward the breach
