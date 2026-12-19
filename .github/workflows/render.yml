@@ -98,10 +98,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: frames-${{ github.run_number }}-${{ matrix.name }}
-          path: |
-            output/frames/f_*.png
-            delivery/soldier_manifest.json
+          path: output/frames/f_*.png
           compression-level: 0
+          retention-days: 7
+      - name: Upload soldier manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifest-${{ github.run_number }}-${{ matrix.name }}
+          path: delivery/soldier_manifest.json
           retention-days: 7
 
   finalize:
@@ -124,6 +128,12 @@ jobs:
           pattern: frames-${{ github.run_number }}-shard-*
           path: output/frames
           merge-multiple: true
+      - name: Download 150-soldier manifest
+        uses: actions/download-artifact@v4
+        with:
+          pattern: manifest-${{ github.run_number }}-*
+          path: output/manifests
+          merge-multiple: true
       - name: Finalize video (encode + burn captions + audio + QC)
         run: |
           python3 scripts/finalize.py \
@@ -141,7 +151,7 @@ jobs:
           import shutil, json
           from pathlib import Path
           out = Path("delivery"); out.mkdir(exist_ok=True)
-          for p in ["output/finalize_report.json", "output/frames/soldier_manifest.json"]:
+          for p in ["output/finalize_report.json", "output/manifests/soldier_manifest.json"]:
               if Path(p).exists(): shutil.copy(p, out / Path(p).name)
           sd = Path("output/sheets")
           if sd.exists():
