@@ -375,13 +375,13 @@ def _life_slots(n):
         out.append(((x, y, 0.0), rot))
     # inner courtyard: around well (clear radius 1.55), food tables, granary edge, away from s19 camera lane
     inner = [(5.5, -4.5, -1.3), (6.0, -7.3, -1.1), (9.9, -5.2, 1.6), (9.9, -3.5, 2.0),
-             (-2.1, -5.5, 1.2), (-1.7, -7.2, 1.5), (-4.3, -2.7, 3.1), (-5.6, -2.5, 2.9),
+             (-2.1, -5.5, 1.2), (-.8, -8.8, 1.5), (-4.3, -2.7, 3.1), (-5.6, -2.5, 2.9),
              (-8.8, -3.9, 2.5), (-1.6, -2.8, 1.2), (2.2, -6.0, 1.4), (1.4, -7.4, 1.0),
              (7.1, -10.0, .9), (1.2, -1.8, 1.8), (2.8, -8.8, 1.2), (8.7, -8.8, 1.2)]
     for x, y, rot in inner:
         out.append(((x, y, 0.0), rot))
     # five small camp groups on clear ground in the outer wards
-    for g, (cx, cy) in enumerate([(6.0, -18.0), (-9.5, -18.5), (-7.0, -21.8), (-18.0, -4.0), (22.0, 2.0)]):
+    for g, (cx, cy) in enumerate([(14.8, -19.5), (-9.5, -18.5), (-7.0, -21.8), (-18.0, -4.0), (22.0, 2.0)]):
         for k in range(5):
             a = k / 5 * math.tau + g * .5
             out.append(((cx + 1.15 * math.cos(a), cy + 1.15 * math.sin(a), 0.0),
@@ -607,7 +607,7 @@ def build_cast():
         ("diners_0", -1.8, -4.0, 0.0, 1.9, "stir", 73.0, 90.1),
         ("diners_1", -2.0, -5.2, 0.0, 1.7, "stir", 73.0, 90.1),
         ("diners_2", -1.7, -6.4, 0.0, 1.3, "pour", 73.0, 90.1),
-        ("gate_resident", 1.6, -11.4, 0.0, 2.8, "pour", 73.0, 90.1),
+        ("gate_resident", 1.3, -10.0, 0.0, 2.8, "pour", 73.0, 90.1),
         ("tent_cook", 0.2, 18.4, 0.0, 2.2, "stir", 73.0, 90.1),
         ("tent_resident", 6.2, 1.0, 0.0, 2.7, "pour", 73.0, 90.1),
     ]
@@ -617,12 +617,12 @@ def build_cast():
         if kind in ("stir", "pour"):
             work(p, 73.1, t1 - .1, (x, y, z), r, kind, phase=k * .65)
     # market / early survivor workers visible in opening, hidden before storm
-    for k, (x, y, r) in enumerate([(-9.8, -8.4, 1.7), (-6.8, -9.2, 2.0), (4.0, 1.0, 2.5), (5.0, 1.8, 2.2)]):
+    for k, (x, y, r) in enumerate([(-9.8, -8.4, 1.7), (-6.8, -9.2, 2.0), (3.0, 0.5, 2.5), (5.0, 1.8, 2.2)]):
         p = add_worker(f"early_resident_{k}", x, y, 0, r, 500 + k, 4.4, 27.0, "stir",
                        role="villager")
         hold(p, 4.5, 26.9, (x, y, 0), r, arm_l=18, arm_r=24, head=4, scan=16, phase=k)
     # survivors taking shelter at gate during the attack/final (small noncombat group)
-    for k, (x, y, r) in enumerate([(1.3, -10.0, 2.9), (-1.0, -10.0, 3.2), (6.6, 2.2, 1.2), (-7.4, 4.6, .8)]):
+    for k, (x, y, r) in enumerate([(3.2, -10.1, 2.9), (-1.0, -10.0, 3.2), (6.6, 2.2, 1.2), (-7.4, 4.6, .8)]):
         p = add_worker(f"resident_shelter_{k}", x, y, 0, r, 510 + k, 61.0, 90.1, "pour",
                        role="villager")
         hold(p, 61.2, 90.0, (x, y, 0), r, arm_l=10, arm_r=12, scan=18, phase=k)
