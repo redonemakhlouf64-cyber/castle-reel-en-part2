@@ -674,6 +674,7 @@ def build_enemy_engine():
 
 
 def build_projectiles():
+    mat("rock_glow", color=(.38, .23, .14, 1), rough=.82, emit=(.36, .10, .02, 1), emit_strength=.55)
     # incoming enemy stone: visible in s15 high arc, impacts outer south wall at 65.65
     rock = ico("incoming_stone", (22, -92, 34), radius=1.95, subdiv=2, material="rock", coll="FX",
                scale=(1.15, 1.05, 1.0))
@@ -707,7 +708,7 @@ def build_projectiles():
         trail.append(t)
 
     # defending stone: launches at 70.0 from west ward to enemy engine
-    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.65, subdiv=2, material="rock", coll="FX")
+    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.95, subdiv=2, material="rock_glow", coll="FX")
     out.scale = (.001, .001, .001)
     out.keyframe_insert("scale", frame=F(0))
     out.keyframe_insert("scale", frame=F(69.97))
@@ -721,7 +722,19 @@ def build_projectiles():
     out.rotation_euler = (0, 0, 0); out.keyframe_insert("rotation_euler", frame=F(70.0))
     out.rotation_euler = (D(600), D(200), D(90)); out.keyframe_insert("rotation_euler", frame=F(72.0))
     out.scale = (.001, .001, .001); out.keyframe_insert("scale", frame=F(72.04))
-    return {"incoming": rock, "outgoing": out, "trail": trail}
+    embers = []
+    for i, (x, y, z, t0) in enumerate([(-18.6, -24.2, 8.0, 70.02), (-18.0, -27.8, 11.2, 70.18),
+                                        (-16.8, -33.5, 18.0, 70.36), (-14.0, -40.0, 24.0, 70.58),
+                                        (-10.0, -47.0, 27.6, 70.82), (-4.0, -54.0, 28.4, 71.06),
+                                        (2.5, -60.0, 27.5, 71.30), (9.5, -66.0, 22.0, 71.55)]):
+        em = ico(f"outgoing_ember_{i}", (x, y, z), radius=.30 + (i % 3) * .07, subdiv=1,
+                 material="spark", coll="FX")
+        em.scale = (.001, .001, .001); em.keyframe_insert("scale", frame=F(0))
+        em.keyframe_insert("scale", frame=F(t0))
+        em.scale = (1, 1, 1); em.keyframe_insert("scale", frame=F(t0 + .04))
+        em.scale = (.001, .001, .001); em.keyframe_insert("scale", frame=F(t0 + .42))
+        embers.append(em)
+    return {"incoming": rock, "outgoing": out, "trail": trail, "embers": embers}
 
 
 def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=1, rise=3.0):
@@ -732,14 +745,14 @@ def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=
         x = cx + rnd.uniform(-radius_range, radius_range)
         y = cy + rnd.uniform(-radius_range, radius_range)
         z = cz + rnd.uniform(-radius_range * .55, radius_range * .65)
-        ob = ico(f"{name}_{i}", (x, y, z), radius=rnd.uniform(.55, 1.55), subdiv=2,
+        ob = ico(f"{name}_{i}", (x, y, z), radius=rnd.uniform(.20, .60), subdiv=2,
                  material=material, coll="FX", scale=(1, 1, .72))
         ob.scale = (.001, .001, .001)
         ob.keyframe_insert("scale", frame=F(0))
         ob.keyframe_insert("scale", frame=F(t0 - .02))
-        ob.scale = (1.0, 1.0, .75)
+        ob.scale = (.55, .55, .45)
         ob.keyframe_insert("scale", frame=F(t0 + .20 + i * .02))
-        ob.scale = (1.15, 1.15, .88)
+        ob.scale = (.80, .80, .65)
         ob.keyframe_insert("scale", frame=F(t0 + 1.0 + i * .015))
         ob.keyframe_insert("scale", frame=F(t0 + life - .5))
         ob.location = (x, y, z); ob.keyframe_insert("location", frame=F(t0))
@@ -751,12 +764,14 @@ def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=
 
 
 def build_attack_fx():
-    mat("smoke", PAL["smoke"], rough=1.0, alpha=.12, noise=.35)
-    mat("dust", PAL["dust"], rough=1.0, alpha=.28, noise=.5)
+    mat("smoke", (0.34, 0.33, 0.31, 1), rough=1.0, alpha=.10, emit=(0.20, 0.19, 0.17, 1),
+        emit_strength=.30, noise=.35)
+    mat("dust", (0.55, 0.48, 0.38, 1), rough=1.0, alpha=.14, emit=(0.32, 0.26, 0.18, 1),
+        emit_strength=.38, noise=.5)
     fx = {}
     center = (7.0, -25.4, 7.6)
-    fx["impact_dust"] = _fx_puff("impact_dust", center, 1.6, "dust", 65.65, 2.2, 12, 72, 3.0)
-    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 1.3, "smoke", 65.68, 2.8, 8, 73, 3.6)
+    fx["impact_dust"] = _fx_puff("impact_dust", center, 1.05, "dust", 65.65, 2.0, 10, 72, 2.8)
+    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 0.85, "smoke", 65.68, 2.6, 6, 73, 3.2)
     # flying wall fragments
     rnd = random.Random(707)
     debris = []
@@ -795,10 +810,10 @@ def build_attack_fx():
         sparks.append(ob)
     fx["sparks"] = sparks
     # enemy engine hit at 72.0
-    fx["enemy_hit_dust"] = _fx_puff("enemy_hit_dust", (18, -74, 5.0), 3.0, "dust", 72.0, 2.4, 10, 88, 4.0)
-    fx["enemy_hit_smoke"] = _fx_puff("enemy_hit_smoke", (18, -74, 6.0), 2.2, "smoke", 72.02, 2.4, 8, 89, 4.5)
+    fx["enemy_hit_dust"] = _fx_puff("enemy_hit_dust", (18, -74, 5.0), 1.4, "dust", 72.0, 2.2, 8, 88, 3.2)
+    fx["enemy_hit_smoke"] = _fx_puff("enemy_hit_smoke", (18, -74, 6.0), 1.1, "smoke", 72.02, 2.2, 6, 89, 3.6)
     # smoke/steam from surviving war damage and torch braziers
-    for i, c in enumerate([(-4.0, -12.6, 9.6), (7.2, -25.6, 8.6), (-18.0, -20.0, 7.0), (6.0, 4.2, 11.0)]):
+    for i, c in enumerate([]):
         p = ico(f"drift_smoke_{i}", c, radius=1.4, subdiv=2, material="smoke", coll="FX", scale=(1, 1, 1.2))
         p.scale = (.4, .4, .5); p.keyframe_insert("scale", frame=F(0))
         p.location = c; p.keyframe_insert("location", frame=F(0))
@@ -816,7 +831,7 @@ def build_fire_practicals():
     # wall torches and courtyard braziers. (x,y,z,light_radius)
     spots = [(-4.5, -13.9, 6.8), (4.5, -13.9, 6.8), (-18.8, -25.4, 11.15), (18.8, -25.4, 11.15),
              (-25.25, -12.5, 11.15), (25.25, 12.5, 11.15), (-9.3, 4.2, 2.2), (4.8, 2.0, 2.2),
-             (-20.2, -23.0, 2.2), (14.0, 10.0, 2.2), (-4.8, -23.6, 2.2), (8.0, -22.8, 2.2),
+             (-14.5, -24.0, 2.2), (14.0, 10.0, 2.2), (-4.8, -23.6, 2.2), (8.0, -22.8, 2.2),
              (-5.0, 2.0, 2.2), (6.1, -2.2, 2.2), (-2.3, -9.7, 2.2), (23.4, 11.2, 2.2)]
     for i, (x, y, z) in enumerate(spots):
         # wall/gate torch pole (first six); otherwise a grounded brazier bowl on three legs
@@ -975,7 +990,7 @@ def build_lights():
     # warm point lights at practicals (energies animated later)
     for i, (x, y, z) in enumerate([(-4.5, -14.1, 7.2), (4.5, -14.1, 7.2), (-18.8, -25.3, 11.6),
                                    (18.8, -25.3, 11.6), (-25.25, -12.5, 11.6), (25.25, 12.5, 11.6),
-                                   (-9.3, 4.2, 2.7), (4.8, 2.0, 2.7), (-20.2, -23.0, 2.7),
+                                   (-9.3, 4.2, 2.7), (4.8, 2.0, 2.7), (-14.5, -24.0, 2.7),
                                    (14.0, 10.0, 2.7), (-4.8, -23.6, 2.7), (8.0, -22.8, 2.7),
                                    (-5.0, 2.0, 2.7), (6.1, -2.2, 2.7), (-2.3, -9.7, 2.7), (23.4, 11.2, 2.7)]):
         p = V.point(f"fire_light_{i}", (x, y, z), energy=0, radius=.55 if i < 8 else .75,
@@ -984,8 +999,10 @@ def build_lights():
     warm = V.point("courtyard_warm", (17.5, 8.0, 4.5), energy=0, radius=2.4, color=(1.0, .56, .28))
     tents_warm = V.point("tents_warm", (18.5, -6.0, 3.4), energy=0, radius=2.6, color=(1.0, .52, .24))
     table_warm = V.point("table_warm", (-4.5, -5.2, 3.0), energy=0, radius=1.5, color=(1.0, .60, .30))
+    gate_warm = V.point("gate_warm", (0.0, -8.6, 3.8), energy=0, radius=2.4, color=(1.0, .55, .26))
     return {"sun": sun, "moon": moon, "fill": fill, "rim": rim, "fires": fires,
-            "courtyard_warm": warm, "tents_warm": tents_warm, "table_warm": table_warm}
+            "courtyard_warm": warm, "tents_warm": tents_warm, "table_warm": table_warm,
+            "gate_warm": gate_warm}
 
 
 def build_world():

@@ -548,9 +548,9 @@ def build_cast():
         return p
 
     # s02 survivors inspecting rubble and breach
-    for k, (x, y, rot, tx, ty) in enumerate([(-8.6, -14.8, 2.55, -4.5, -12.1), (-1.8, -13.7, -2.9, -4.2, -12.0),
-                                             (1.9, -14.4, -2.6, -2.4, -12.2), (-9.0, -13.4, 2.2, -6.0, -12.0)]):
-        p = add_worker(f"survivor_{k}", x, y, 0, rot, 400 + k, 4.3, 9.1, "point", role="villager")
+    for k, (x, y, rot, tx, ty) in enumerate([(-2.05, -15.0, 2.55, -3.6, -12.1), (-.75, -14.4, -2.9, -3.4, -12.0),
+                                             (.55, -15.0, -2.6, -2.6, -12.2), (1.75, -14.4, 2.2, -2.2, -12.0)]):
+        p = add_worker(f"survivor_{k}", x, y, .18, rot, 400 + k, 4.3, 9.1, "point", role="villager")
         hold(p, 4.4, 9.0, (x, y, 0), rot, arm_l=10, arm_r=52 if k < 3 else 12, head=5,
              turn=8 if k % 2 else -8, scan=11, phase=k)
     # s03 block carriers walking to the wall
@@ -600,8 +600,8 @@ def build_cast():
         hold(p, 70.5, 73.1, (x, y, 0), rot, arm_l=16, arm_r=18, scan=14, phase=k)
     # s18-19 courtyard residents and life (73.0-90)
     life_people = [
-        ("cook", -4.9, -7.9, 0.0, math.pi, "stir", 73.0, 90.1),
-        ("cook_2", -3.8, -8.1, 0.0, math.pi, "stir", 73.0, 90.1),
+        ("cook", -7.6, -7.9, 0.0, math.pi, "stir", 73.0, 90.1),
+        ("cook_2", -6.5, -8.1, 0.0, math.pi, "stir", 73.0, 90.1),
         ("well_pourer", 6.62, -5.05, 0.0, -math.pi / 2, "pour", 73.0, 90.1),
         ("well_helper", 8.6, -7.0, 0.0, 1.0, "pour", 73.0, 90.1),
         ("stable_hand", 16.2, 12.1, 0.0, 2.4, "stir", 73.0, 90.1),
