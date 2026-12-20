@@ -674,7 +674,7 @@ def build_enemy_engine():
 
 
 def build_projectiles():
-    mat("rock_glow", color=(.38, .23, .14, 1), rough=.82, emit=(.36, .10, .02, 1), emit_strength=.55)
+    mat("rock_glow", color=(.32, .25, .20, 1), rough=.82, emit=(.28, .10, .02, 1), emit_strength=.32)
     # incoming enemy stone: visible in s15 high arc, impacts outer south wall at 65.65
     rock = ico("incoming_stone", (22, -92, 34), radius=1.95, subdiv=2, material="rock", coll="FX",
                scale=(1.15, 1.05, 1.0))
@@ -708,11 +708,11 @@ def build_projectiles():
         trail.append(t)
 
     # defending stone: launches at 70.0 from west ward to enemy engine
-    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.95, subdiv=2, material="rock_glow", coll="FX")
+    out = ico("outgoing_stone", (-18.5, -26.0, 10.5), radius=1.40, subdiv=2, material="rock_glow", coll="FX")
     out.scale = (.001, .001, .001)
     out.keyframe_insert("scale", frame=F(0))
     out.keyframe_insert("scale", frame=F(69.97))
-    out.scale = (1.35, 1.35, 1.25); out.keyframe_insert("scale", frame=F(70.02))
+    out.scale = (1.12, 1.12, 1.05); out.keyframe_insert("scale", frame=F(70.02))
     out.keyframe_insert("scale", frame=F(71.95))
     out.location = (-18.5, -23.5, 7.8); out.keyframe_insert("location", frame=F(70.0))
     out.location = (-17.0, -33.0, 19.0); out.keyframe_insert("location", frame=F(70.4))
@@ -727,7 +727,7 @@ def build_projectiles():
                                         (-16.8, -33.5, 18.0, 70.36), (-14.0, -40.0, 24.0, 70.58),
                                         (-10.0, -47.0, 27.6, 70.82), (-4.0, -54.0, 28.4, 71.06),
                                         (2.5, -60.0, 27.5, 71.30), (9.5, -66.0, 22.0, 71.55)]):
-        em = ico(f"outgoing_ember_{i}", (x, y, z), radius=.30 + (i % 3) * .07, subdiv=1,
+        em = ico(f"outgoing_ember_{i}", (x, y, z), radius=.10 + (i % 3) * .035, subdiv=1,
                  material="spark", coll="FX")
         em.scale = (.001, .001, .001); em.keyframe_insert("scale", frame=F(0))
         em.keyframe_insert("scale", frame=F(t0))
@@ -745,14 +745,14 @@ def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=
         x = cx + rnd.uniform(-radius_range, radius_range)
         y = cy + rnd.uniform(-radius_range, radius_range)
         z = cz + rnd.uniform(-radius_range * .55, radius_range * .65)
-        ob = ico(f"{name}_{i}", (x, y, z), radius=rnd.uniform(.20, .60), subdiv=2,
+        ob = ico(f"{name}_{i}", (x, y, z), radius=rnd.uniform(.20, .52), subdiv=2,
                  material=material, coll="FX", scale=(1, 1, .72))
         ob.scale = (.001, .001, .001)
         ob.keyframe_insert("scale", frame=F(0))
         ob.keyframe_insert("scale", frame=F(t0 - .02))
-        ob.scale = (.55, .55, .45)
+        ob.scale = (.38, .38, .30)
         ob.keyframe_insert("scale", frame=F(t0 + .20 + i * .02))
-        ob.scale = (.80, .80, .65)
+        ob.scale = (.58, .58, .46)
         ob.keyframe_insert("scale", frame=F(t0 + 1.0 + i * .015))
         ob.keyframe_insert("scale", frame=F(t0 + life - .5))
         ob.location = (x, y, z); ob.keyframe_insert("location", frame=F(t0))
@@ -764,14 +764,14 @@ def _fx_puff(name, center, radius_range, material, t0, life=2.4, count=10, seed=
 
 
 def build_attack_fx():
-    mat("smoke", (0.34, 0.33, 0.31, 1), rough=1.0, alpha=.10, emit=(0.20, 0.19, 0.17, 1),
-        emit_strength=.30, noise=.35)
-    mat("dust", (0.55, 0.48, 0.38, 1), rough=1.0, alpha=.14, emit=(0.32, 0.26, 0.18, 1),
-        emit_strength=.38, noise=.5)
+    mat("smoke", (0.36, 0.35, 0.33, 1), rough=1.0, alpha=.08, emit=(0.22, 0.21, 0.19, 1),
+        emit_strength=.45, noise=.35)
+    mat("dust", (0.62, 0.54, 0.42, 1), rough=1.0, alpha=.16, emit=(0.40, 0.33, 0.23, 1),
+        emit_strength=.70, noise=.5)
     fx = {}
     center = (7.0, -25.4, 7.6)
-    fx["impact_dust"] = _fx_puff("impact_dust", center, 1.05, "dust", 65.65, 2.0, 10, 72, 2.8)
-    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 0.85, "smoke", 65.68, 2.6, 6, 73, 3.2)
+    fx["impact_dust"] = _fx_puff("impact_dust", center, 1.15, "dust", 65.65, 2.0, 18, 72, 2.8)
+    fx["impact_smoke"] = _fx_puff("impact_smoke", (7, -27.2, 8.0), 0.90, "smoke", 65.68, 2.6, 12, 73, 3.2)
     # flying wall fragments
     rnd = random.Random(707)
     debris = []
